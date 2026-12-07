@@ -189,6 +189,24 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Inter+Tight:wght@500;600;700;800&family=Anton&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/site.css">
   <script>document.documentElement.classList.add('js');</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Zahlt die Krankenkasse den Ernährungsplan?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Nein. Krankenkassen bezuschussen zertifizierte Präventionskurse. Mein Angebot ist kein Kurs, sondern ein persönlicher 4-Wochen-Plan für einmalig 64,99 € (Studierende 49,99 €), ohne App, ohne Abo und ohne lange Laufzeit." } },
+      { "@type": "Question", "name": "Ist das eine medizinische Ernährungsberatung?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Nein. Der Plan ist für gesunde Erwachsene gedacht, die alltagstauglicher und bewusster essen wollen. Bei Erkrankungen, Essstörungen oder in der Schwangerschaft sprich bitte zuerst mit deiner Ärztin oder deinem Arzt." } },
+      { "@type": "Question", "name": "Kann ich den Plan überall in Deutschland bekommen?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Ja, egal wo du wohnst. Der Plan kommt als PDF per E-Mail, die gedruckte Mappe verschicke ich kostenlos innerhalb Deutschlands." } },
+      { "@type": "Question", "name": "Wie schnell bekomme ich meinen Plan?",
+        "acceptedAnswer": { "@type": "Answer", "text": "In der Regel innerhalb von 3 Werktagen nach Zahlungseingang als PDF per E-Mail, die Mappe geht zeitgleich per Post raus." } },
+      { "@type": "Question", "name": "Brauche ich eine App?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Nein. Du bekommst den Plan gedruckt in einer Mappe und als PDF. Abhaken kannst du im 4-Wochen-Logbuch, ganz ohne Kalorien-Tracking-App." } }
+    ]
+  }
+  </script>
   <style>
     /* ── Neues Design: Ernährungsplan ── */
     .wrap { max-width: 1080px; padding: 40px 32px 100px; }
@@ -255,6 +273,17 @@
       .steps ol { grid-template-columns: 1fr; }
       .hero-price b { font-size: 36px; }
     }
+    .faq { background: #fff; border-radius: var(--radius); padding: 48px; margin: 0 0 48px; }
+    .faq h2 { font: 700 clamp(28px, 3.4vw, 44px)/1.08 var(--head); letter-spacing: -.035em; margin-bottom: 10px; }
+    .faq details { border-bottom: 1px solid var(--line); padding: 20px 0; }
+    .faq details:first-of-type { margin-top: 18px; }
+    .faq summary { cursor: pointer; font: 600 18px/1.35 var(--head); letter-spacing: -.02em; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: '+'; font-weight: 400; color: var(--ink-soft); flex-shrink: 0; }
+    .faq details[open] summary::after { content: '–'; }
+    .faq summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+    .faq details p { margin-top: 10px; color: var(--ink-soft); font-size: 15.5px; line-height: 1.7; max-width: 680px; }
+    @media (max-width: 640px) { .faq { padding: 28px 22px; } }
   </style>
 </head>
 <body>
@@ -355,6 +384,30 @@
     <div id="hqf-reviews" data-variant="light" data-limit="4" style="margin-bottom:48px;"></div>
 
     <div id="hqf-partners" style="margin-bottom:48px;"></div>
+
+    <section class="faq">
+      <h2>Häufige Fragen</h2>
+      <details>
+        <summary>Zahlt die Krankenkasse den Ernährungsplan?</summary>
+        <p>Nein. Krankenkassen bezuschussen zertifizierte Präventionskurse. Mein Angebot ist kein Kurs, sondern ein persönlicher 4-Wochen-Plan für einmalig 64,99 € (Studierende 49,99 €), ohne App, ohne Abo und ohne lange Laufzeit.</p>
+      </details>
+      <details>
+        <summary>Ist das eine medizinische Ernährungsberatung?</summary>
+        <p>Nein. Der Plan ist für gesunde Erwachsene gedacht, die alltagstauglicher und bewusster essen wollen. Bei Erkrankungen, Essstörungen oder in der Schwangerschaft sprich bitte zuerst mit deiner Ärztin oder deinem Arzt.</p>
+      </details>
+      <details>
+        <summary>Kann ich den Plan überall in Deutschland bekommen?</summary>
+        <p>Ja, egal wo du wohnst. Der Plan kommt als PDF per E-Mail, die gedruckte Mappe verschicke ich kostenlos innerhalb Deutschlands.</p>
+      </details>
+      <details>
+        <summary>Wie schnell bekomme ich meinen Plan?</summary>
+        <p>In der Regel innerhalb von 3 Werktagen nach Zahlungseingang als PDF per E-Mail, die Mappe geht zeitgleich per Post raus.</p>
+      </details>
+      <details>
+        <summary>Brauche ich eine App?</summary>
+        <p>Nein. Du bekommst den Plan gedruckt in einer Mappe und als PDF. Abhaken kannst du im 4-Wochen-Logbuch, ganz ohne Kalorien-Tracking-App.</p>
+      </details>
+    </section>
     </div>
 
     <form id="fb-form" novalidate>
