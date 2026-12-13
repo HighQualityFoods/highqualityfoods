@@ -1,4 +1,4 @@
--- HQF Zentrale (dashboard.html): Speicher für Verkäufe, Partner, Abos, Investitionen,
+-- HQF Dashboard (dashboard.html): Speicher für Verkäufe, Partner, Abos, Investitionen,
 -- Instagram- und Newsletter-Zahlen.
 -- Einmalig im Supabase-Dashboard unter "SQL Editor" einfügen und auf "Run" klicken.
 --
