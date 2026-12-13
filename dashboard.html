@@ -450,8 +450,6 @@
     const reqs30 = reqs.filter(r => daysSince(reqDate(r)) < 30);
     const sales30 = sales.filter(s => daysSince(s.date) < 30);
     const salesMonth = sales.filter(s => inMonth(s.date, y, mo));
-    const soldKeys = new Set(sales.map(s => s.request).filter(Boolean));
-    const open = reqs.filter(r => !soldKeys.has(r.key) && !T.reqStatus[r.key]);
 
     const findPartner = code => { const c = String(code || '').trim().toLowerCase(); if (!c) return null; return T.partners.find(p => (p.code && p.code.toLowerCase() === c) || p.name.toLowerCase() === c || (p.code && c.includes(p.code.toLowerCase())) || c.includes(p.name.toLowerCase())) || null; };
     const commissionOf = s => { if (s.source !== 'Partner' || s.paid === false) return 0; const p = findPartner(s.partner); const rate = p && p.commission != null ? p.commission : 20; return (s.price || 0) * rate / 100; };
@@ -502,7 +500,7 @@
     const dim = new Date(y, mo + 1, 0).getDate();
     const pace = S.goal ? S.goal * now.getDate() / dim : null;
 
-    return { now, y, mo, S, sales, paid, reqs, reqs30, sales30, salesMonth, open, revenue, revenueMonth, revenueYear, investTotal, subsTotal, monthlyFixed, commissions, material, costs, result, avgPrice, breakEven, taxReserve, approved, pending, avgStars, social, soc, socPrev, nl, nlNow, nlPrev, issues, lastIssue, refCount, partnerSales, activePartners, findPartner, commissionOf, subActive, subCost, costEvents, reqDate, pace, dim };
+    return { now, y, mo, S, sales, paid, reqs, reqs30, sales30, salesMonth, revenue, revenueMonth, revenueYear, investTotal, subsTotal, monthlyFixed, commissions, material, costs, result, avgPrice, breakEven, taxReserve, approved, pending, avgStars, social, soc, socPrev, nl, nlNow, nlPrev, issues, lastIssue, refCount, partnerSales, activePartners, findPartner, commissionOf, subActive, subCost, costEvents, reqDate, pace, dim };
   }
 
   // ════════════════ Ehrliche Ansagen ════════════════
@@ -512,9 +510,6 @@
     if (L.signupOpen) add('bad', 'Jeder kann sich bei Supabase ein Konto anlegen.', 'Damit könnte ein Fremder sich einloggen und Anfragen mit Gesundheitsdaten lesen. Supabase → Authentication → Sign In / Providers → „Allow new users to sign up“ ausschalten.');
     if (localMode) add('warn', 'Deine Einträge liegen nur auf diesem Gerät.', 'Einmal _supabase/hqf-zentrale.sql im Supabase SQL Editor ausführen – danach wandert alles automatisch in die Datenbank.');
     if (L.errors.length) add('warn', 'Nicht alles geladen: ' + L.errors.join(', ') + '.', 'Oben rechts aktualisieren. Wenn es bleibt, neu einloggen.');
-    const late = m.open.filter(r => (Date.now() - new Date(r.created_at)) > 48 * 3600e3);
-    if (late.length) add('bad', plural(late.length, 'Anfrage wartet', 'Anfragen warten') + ' seit über 48 Stunden.', 'Jede Stunde ohne Antwort kostet Abschlüsse. Heute melden, dann „Verkauft“ oder „Kein Kauf“ setzen.', 'verkauf');
-    else if (m.open.length) add('warn', plural(m.open.length, 'offene Anfrage', 'offene Anfragen') + '.', 'Noch frisch – aber heute beantworten.', 'verkauf');
     if (!m.S.goal) add('warn', 'Du hast kein Monatsziel.', 'Ohne Zahl kein Druck. Leg fest, wie viele Pläne du diesen Monat verkaufst.', 'settings');
     else if (m.salesMonth.length < Math.floor(m.pace)) add('warn', 'Hinter dem Plan: ' + m.salesMonth.length + ' von ' + m.S.goal + ' Plänen.', 'Nach heutigem Tempo solltest du bei ' + Math.floor(m.pace) + ' sein. Was ist heute dein Outreach?');
     const unpaid = m.sales.filter(s => s.paid === false);
@@ -748,7 +743,7 @@
     const prog = goal ? Math.min(100, done / goal * 100) : 0;
     const pacePos = goal ? Math.min(100, m.pace / goal * 100) : 0;
     const left = goal ? Math.max(0, goal - done) : null, daysLeft = m.dim - m.now.getDate();
-    const conv = m.reqs.length ? m.sales.filter(s => s.request).length / m.reqs.length : null;
+    const conv = m.reqs.length ? m.sales.length / m.reqs.length : null;
     const st = m.soc, sp = m.socPrev;
 
     // Funnel (letzte 30 Tage)
@@ -797,7 +792,7 @@
       <div class="grid g-tiles">
         ${tile('receipt', 'Pläne verkauft', num(m.sales.length), eur0(m.revenue) + ' Umsatz', 'verkauf')}
         ${tile('inbox', 'Anfragen', num(m.reqs.length), m.reqs30.length + ' in 30 Tagen', 'verkauf')}
-        ${tile('arrows-right-left', 'Anfrage → Kauf', conv == null ? '–' : pct(conv, 0), 'über verknüpfte Anfragen', 'verkauf')}
+        ${tile('arrows-right-left', 'Anfrage → Kauf', conv == null ? '–' : pct(conv, 0), 'Verkäufe ÷ Anfragen', 'verkauf')}
         ${tile('building-store', 'Aktive Partner', num(m.activePartners.length), plural(T.partners.length, 'Kontakt', 'Kontakte') + ' insgesamt', 'partner')}
         ${tile('star', 'Bewertungen', num(m.approved.length), m.avgStars ? '⌀ ' + m.avgStars.toLocaleString('de-DE', { maximumFractionDigits: 1 }) + ' ★' + (m.pending.length ? ' · ' + m.pending.length + ' wartet' : '') : (m.pending.length ? m.pending.length + ' wartet' : ''), 'reviews')}
         ${tile('mail', 'Newsletter', m.nlNow ? num(m.nlNow.subscribers) : null, m.nlNow ? delta(m.nlNow.subscribers, m.nlPrev && m.nlPrev.subscribers) + ' seit ' + fmtD(m.nlPrev ? m.nlPrev.date : m.nlNow.date) : 'noch nicht erfasst', 'newsletter')}
@@ -812,17 +807,7 @@
     const months = []; for (let i = 5; i >= 0; i--) { const d = new Date(m.y, m.mo - i, 1); months.push({ y: d.getFullYear(), m: d.getMonth() }); }
     const data = months.map(x => { const ss = m.paid.filter(s => { const d = pd(s.date); return d.getFullYear() === x.y && d.getMonth() === x.m; }); const v = sum(ss, s => s.price); return { label: MONTHS[x.m], value: v, tip: `<b>${MONTHS_L[x.m]}</b> · ${eur(v)} · ${plural(ss.length, 'Plan', 'Pläne')}` }; });
     const bySource = SOURCES.map(s => ({ s, n: m.sales.filter(x => x.source === s).length })).filter(x => x.n).sort((a, b) => b.n - a.n);
-    const openRows = m.open.map(r => {
-      const p = r.payload, age = Math.floor((Date.now() - new Date(r.created_at)) / 36e5);
-      const ageTxt = age < 24 ? age + ' Std.' : Math.floor(age / 24) + ' Tg.';
-      return `<tr><td><b>${esc(p.name || '—')}</b><div class="muted" style="font-size:12.5px">${esc(p.email || '')}</div></td><td>${esc(p.ziel || '')}</td><td>${p.empfehlung ? `<span class="pill">${esc(p.empfehlung)}</span>` : ''} ${p.student === 'Ja' ? '<span class="pill">Student/in</span>' : ''} ${p.stufe === 'kurz' && !p.alter ? '<span class="pill dim">Details fehlen</span>' : ''}</td><td><span class="pill ${age > 48 ? 'bad' : age > 24 ? 'warn' : ''}">${ageTxt}</span></td><td class="r"><div class="row-btns" style="justify-content:flex-end;flex-wrap:nowrap"><button class="btn" data-sell="${esc(r.key)}"><i class="ti ti-check"></i>Verkauft</button><button class="btn soft" data-lost="${esc(r.key)}">Kein Kauf</button></div></td></tr>`;
-    }).join('');
-    const closed = Object.keys(T.reqStatus).length;
     return `
-      ${secH('Offene Anfragen', 'Aus dem Fragebogen. Jede Anfrage endet mit „Verkauft“ oder „Kein Kauf“ – sonst stimmt deine Conversion nicht.', '<a class="btn soft" href="ernaehrungsplan.html#admin-panel"><i class="ti ti-external-link"></i>Alle Antworten</a>')}
-      <div class="card">${m.open.length ? `<div class="scroll-x"><table class="list"><thead><tr><th>Name</th><th>Ziel</th><th></th><th>Wartet</th><th></th></tr></thead><tbody>${openRows}</tbody></table></div>` : `<div class="empty"><b>Keine offenen Anfragen.</b>${m.reqs.length ? 'Alles beantwortet.' : 'Noch keine Anfragen über den Fragebogen.'}</div>`}
-        ${closed ? `<p class="muted" style="font-size:12.5px;margin-top:12px">${plural(closed, 'Anfrage', 'Anfragen')} als „Kein Kauf“ markiert. <button class="btn ghost" data-reset-lost style="padding:0;font-size:12.5px;text-decoration:underline">Zurücksetzen</button></p>` : ''}</div>
-
       ${secH('Umsatz', 'Letzte 6 Monate, nur bezahlte Pläne.')}
       <div class="grid g-2">
         <div class="card">${barChart(data, { money: 1, label: 'Umsatz pro Monat' })}</div>
@@ -1100,13 +1085,6 @@
       if (await saveKey(d.del)) { render(); toast('Gelöscht'); }
       return;
     }
-    if (d.sell) {
-      const r = L.requests.find(x => x.key === d.sell), p = r.payload, S = T.settings;
-      const ref = (p.empfehlung || '').trim();
-      return openForm('sales', null, { request: r.key, date: today(), name: p.name || '', price: p.student === 'Ja' ? S.priceStudent : S.price, student: p.student === 'Ja', mappe: p.mappe === 'Ja', source: ref ? 'Partner' : '', partner: ref, paid: true });
-    }
-    if (d.lost) { T.reqStatus[d.lost] = 'kein-kauf'; if (await saveKey('reqStatus')) { render(); toast('Als „Kein Kauf“ markiert'); } return; }
-    if (d.resetLost !== undefined) { if (!confirm('Alle „Kein Kauf“-Markierungen zurücksetzen?')) return; T.reqStatus = {}; if (await saveKey('reqStatus')) render(); }
   });
   document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.tile[data-go]')) { e.preventDefault(); go(e.target.dataset.go); } });
 
