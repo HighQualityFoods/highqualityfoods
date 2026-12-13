@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="referrer" content="no-referrer">
-  <title>Zentrale | HighQualityFoods</title>
+  <title>Dashboard | HighQualityFoods</title>
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
@@ -233,7 +233,7 @@
 
 <header class="top" id="top" hidden>
   <div class="topin">
-    <a class="brand" href="admin.html">HQF <span>Zentrale</span></a>
+    <a class="brand" href="admin.html">HQF <span>Dashboard</span></a>
     <nav class="seg" role="tablist" id="tabs">
       <button role="tab" data-tab="uebersicht">Übersicht</button>
       <button role="tab" data-tab="verkauf">Verkauf</button>
@@ -423,7 +423,7 @@
       }
     } else {
       localMode = trk.reason && trk.reason.code === 'PGRST205';
-      if (!localMode) L.errors.push('Zentrale-Daten');
+      if (!localMode) L.errors.push('Dashboard-Daten');
       if (local) KEYS.forEach(k => { if (local[k] !== undefined) T[k] = local[k]; });
     }
     T.settings = Object.assign({}, DEF_SETTINGS, T.settings || {});
@@ -990,7 +990,7 @@
   function render() {
     const m = metrics();
     document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab));
-    const banner = localMode ? `<div class="banner"><i class="ti ti-database-off"></i><div><b>Noch ein Schritt:</b> Führe <code>_supabase/hqf-zentrale.sql</code> einmal im Supabase SQL Editor aus. Bis dahin speichert die Zentrale nur in diesem Browser – danach wird alles automatisch übertragen.</div></div>` : '';
+    const banner = localMode ? `<div class="banner"><i class="ti ti-database-off"></i><div><b>Noch ein Schritt:</b> Führe <code>_supabase/hqf-zentrale.sql</code> einmal im Supabase SQL Editor aus. Bis dahin speichert das Dashboard nur in diesem Browser – danach wird alles automatisch übertragen.</div></div>` : '';
     $('#app').innerHTML = (tab === 'uebersicht' ? '' : '<div style="height:12px"></div>') + `<section class="panel on">${tab === 'uebersicht' ? '' : banner}${VIEWS[tab](m)}${tab === 'uebersicht' ? banner : ''}</section>`;
   }
   function go(t) {
@@ -1096,7 +1096,7 @@
   function sessionExpired() { showLogin('Deine Sitzung ist abgelaufen. Bitte neu anmelden.'); }
   function showLogin(msg) {
     $('#top').hidden = true;
-    $('#app').innerHTML = `<form class="card login" id="login" novalidate><h1>Zentrale</h1><div class="field"><label for="em">E-Mail</label><input type="text" inputmode="email" id="em" autocomplete="username"></div><div class="field"><label for="pw">Passwort</label><input type="password" id="pw" autocomplete="current-password" style="width:100%;font-size:16px;padding:11px 13px;border-radius:12px;border:1px solid transparent;background:var(--bg);outline:none"></div><div class="err" id="lerr">${esc(msg || '')}</div><button class="btn" style="width:100%;justify-content:center;padding:13px;margin-top:8px" id="lgo">Anmelden</button></form>`;
+    $('#app').innerHTML = `<form class="card login" id="login" novalidate><h1>Dashboard</h1><div class="field"><label for="em">E-Mail</label><input type="text" inputmode="email" id="em" autocomplete="username"></div><div class="field"><label for="pw">Passwort</label><input type="password" id="pw" autocomplete="current-password" style="width:100%;font-size:16px;padding:11px 13px;border-radius:12px;border:1px solid transparent;background:var(--bg);outline:none"></div><div class="err" id="lerr">${esc(msg || '')}</div><button class="btn" style="width:100%;justify-content:center;padding:13px;margin-top:8px" id="lgo">Anmelden</button></form>`;
     let fails = 0;
     $('#login').onsubmit = async e => {
       e.preventDefault();
