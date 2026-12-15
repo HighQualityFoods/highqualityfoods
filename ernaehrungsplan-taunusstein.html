@@ -180,18 +180,6 @@
       .sample-imgs { gap: 10px; }
       .why-included h3 { font-size: 30px; }
     }
-    .ln-i { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; margin-left: 6px; padding: 0; border: 1px solid rgba(26,35,50,.35); border-radius: 50%; background: none; color: rgba(26,35,50,.6); font: italic 600 10.5px/1 Georgia, serif; cursor: pointer; vertical-align: 1px; }
-    .ln-i:hover, .ln-i:focus-visible { border-color: #1a2332; color: #1a2332; }
-    .ln-pop { position: fixed; inset: 0; margin: auto; height: fit-content; width: min(520px, calc(100vw - 32px)); max-height: calc(100vh - 48px); overflow: auto; padding: 26px 26px 22px; border: none; border-radius: 18px; background: #fff; color: #1a2332; text-align: left; box-shadow: 0 20px 60px rgba(26,35,50,.25); }
-    .ln-pop::backdrop { background: rgba(26,35,50,.35); }
-    .ln-pop h4 { font-size: 14px; font-weight: 600; margin: 18px 0 6px; }
-    .ln-pop h4:first-of-type { margin-top: 0; }
-    .ln-pop p, .ln-pop li { font-size: 13.5px; line-height: 1.6; color: #4a5568; margin: 0; }
-    .ln-pop ul, .ln-pop ol { margin: 0; padding-left: 18px; }
-    .ln-pop li + li { margin-top: 5px; }
-    .ln-pop p + p { margin-top: 8px; }
-    .ln-pop .ln-note { margin-top: 16px; font-size: 12.5px; color: rgba(26,35,50,.55); }
-    .ln-x { position: absolute; top: 10px; right: 12px; width: 30px; height: 30px; border: none; background: none; font-size: 22px; line-height: 1; color: rgba(26,35,50,.5); cursor: pointer; }
     .lp-dark .ln-i { border-color: rgba(255,255,255,.45); color: rgba(255,255,255,.75); }
     .lp-dark .ln-i:hover, .lp-dark .ln-i:focus-visible { border-color: #fff; color: #fff; }
   </style>
@@ -248,36 +236,6 @@
       <li><span class="n">4</span><span><b>Dein Plan kommt:</b> in der Regel innerhalb von 3 Werktagen als PDF, die Mappe zeitgleich per Post.</span></li>
     </ol>
   </section>
-  <div id="ln-info" class="ln-pop" popover>
-    <button type="button" class="ln-x" popovertarget="ln-info" popovertargetaction="hide" aria-label="Schließen">×</button>
-    <h4>Was ist Bitcoin?</h4>
-    <p>Bitcoin ist digitales Geld, das es seit 2009 gibt. Es wird nicht von einer Bank oder einem Staat herausgegeben, sondern von einem offenen Netzwerk aus Tausenden Computern weltweit betrieben. Jede Zahlung wird in einem öffentlichen Kassenbuch festgehalten, der Blockchain. Es wird nie mehr als 21 Millionen Bitcoin geben. Die kleinste Einheit heißt Satoshi („Sats“): 1 Bitcoin = 100 Millionen Sats.</p>
-    <h4>Wieso Lightning?</h4>
-    <p>Das Bitcoin-Netzwerk selbst ist auf Sicherheit ausgelegt, nicht auf Tempo: Etwa alle 10 Minuten kommt ein neuer Block mit begrenztem Platz hinzu. Ist viel los, steigen die Gebühren, und bis eine Zahlung sicher bestätigt ist, kann es eine Stunde dauern. Für größere Beträge ist das gut, für den Alltag eher unpraktisch.</p>
-    <p>Lightning ist ein Netzwerk, das auf Bitcoin aufbaut. Zahlungen laufen über Zahlungskanäle zwischen den Teilnehmern und werden sofort verrechnet – nur das Öffnen und Schließen eines Kanals landet in der Blockchain. Du zahlst also mit echten Bitcoin, nur deutlich schneller und günstiger.</p>
-    <h4>Vorteile</h4>
-    <ul>
-      <li><b>Schnell:</b> Die Zahlung ist in wenigen Sekunden da – ich sehe sie sofort und kann direkt mit deinem Plan starten.</li>
-      <li><b>Günstig:</b> Die Gebühren liegen meist bei wenigen Cent oder darunter.</li>
-      <li><b>Einfach:</b> Keine IBAN, kein Verwendungszweck, kein Abtippen – QR-Code scannen, bestätigen, fertig.</li>
-      <li><b>Datensparsam:</b> Du gibst keine Bankdaten weiter, die Zahlung läuft ohne Bank dazwischen.</li>
-      <li><b>Immer verfügbar:</b> Auch abends, am Wochenende und an Feiertagen, ohne Wartezeit wie bei einer Überweisung.</li>
-    </ul>
-    <h4>Gut zu wissen</h4>
-    <ul>
-      <li><b>Der Preis bleibt in Euro.</b> Der Bitcoin-Betrag wird beim Erstellen der Rechnung zum aktuellen Kurs berechnet. Kursschwankungen spielen für dich also keine Rolle.</li>
-      <li><b>Rechnungen sind zeitlich begrenzt gültig.</b> Ist sie abgelaufen, schicke ich dir einfach eine neue.</li>
-      <li><b>Zahlungen sind endgültig</b> und lassen sich – anders als eine Kartenzahlung – nicht zurückbuchen. Dein Widerrufsrecht bleibt natürlich bestehen: Eine Rückzahlung bekommst du in Höhe des gezahlten Euro-Betrags per Lightning (siehe AGB).</li>
-    </ul>
-    <h4>So zahlst du</h4>
-    <ol>
-      <li>Installiere eine Wallet-App mit Lightning, z. B. <b>Phoenix</b> (du verwahrst deine Bitcoin selbst), <b>Blink</b> oder <b>Wallet of Satoshi</b> (besonders einfach). Bitcoin bekommst du z. B. über eine Krypto-Börse oder einen Bitcoin-Broker.</li>
-      <li>Schick deine Anfrage ab. In meinem Angebot per E-Mail antwortest du einfach mit „Lightning“.</li>
-      <li>Ich schicke dir eine Rechnung als Link und QR-Code über den Euro-Betrag.</li>
-      <li>Scanne den QR-Code mit deiner Wallet und bestätige – fertig. Danach geht es wie gewohnt mit deinem Plan weiter.</li>
-    </ol>
-    <p class="ln-note">Lieber klassisch? Die Überweisung bleibt natürlich weiterhin möglich.</p>
-  </div>
 
   <section class="lp-card">
     <h2>Für ganz Taunusstein und Umgebung</h2>
@@ -382,6 +340,11 @@
           <a href="https://www.instagram.com/highqualityfoods.de/" target="_blank" rel="noopener">Instagram</a>
           <a href="https://www.tiktok.com/@highqualityfoods" target="_blank" rel="noopener">TikTok</a>
           <a href="mailto:kontakt@highqualityfoods.de">E-Mail</a>
+        </div>
+        <div class="foot-col">
+          <h4>Bezahlen</h4>
+          <span>Überweisung</span>
+          <span>Bitcoin (⚡ Lightning)<button type="button" class="ln-i" popovertarget="ln-info" aria-label="Was ist Bitcoin Lightning?">i</button></span>
         </div>
       </div>
     </div>
