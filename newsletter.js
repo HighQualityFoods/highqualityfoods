@@ -16,13 +16,16 @@
 
     function show(text, kind) {
       out.textContent = text;
-      out.className = 'hqf-nl-msg is-' + kind;
+      out.className = 'hqf-nl-msg meldung is-' + kind;
     }
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var email = (input.value || '').trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { show(MSG.invalid, 'error'); input.focus(); return; }
+
+      // Nur auf der echten Domain wird wirklich angemeldet
+      if (!/(^|\.)highqualityfoods\.de$/.test(location.hostname)) { show('Test auf deinem Mac: Es wurde nichts gesendet. Online kommt jetzt die Bestätigungsmail.', 'ok'); return; }
 
       btn.disabled = true;
       form.classList.add('is-busy');

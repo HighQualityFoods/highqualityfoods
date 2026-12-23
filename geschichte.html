@@ -3,224 +3,98 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script src="config.js"></script>
-  <script src="db.js"></script>
   <title>About — HighQualityFoods</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Inter', sans-serif; background: #f5f2ec; color: #1a2332; min-height: 100vh; }
-
-    nav {
-      background: #f5f2ec;
-      border-bottom: none;
-      padding: 18px 48px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 50;
-    }
-    nav::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 48px;
-      right: 48px;
-      height: 1.5px;
-      background: #8fa8b8;
-      border-radius: 999px;
-    }
-    .logo { font-family: 'Inter Tight', 'Inter', sans-serif; font-size: 20px; color: #1a2332; text-decoration: none; }
-    .logo span { color: #8fa8b8; }
-    .nav-links { display: flex; gap: 28px; align-items: center; position: absolute; left: 50%; transform: translateX(-50%); }
-    .nav-links a { color: rgba(26,35,50,.45); text-decoration: none; font-size: 14px; transition: color .15s; }
-    .nav-links a:hover, .nav-links a.active { color: #1a2332; }
-    .nav-right { display: flex; align-items: center; gap: 12px; }
-    .nav-tag { color: rgba(26,35,50,.35); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; }
-    .admin-badge { background: transparent; border: 1px solid #1a2332; color: #1a2332; font-size: 10px; letter-spacing: 1.5px; padding: 5px 10px; border-radius: 2px; text-transform: uppercase; }
-    .btn-edit { background: #1a2332; border: none; color: #e8dfd0; padding: 8px 16px; font-size: 12px; font-family: 'Inter', sans-serif; font-weight: 500; letter-spacing: .6px; cursor: pointer; border-radius: 2px; display: flex; align-items: center; gap: 6px; }
-    .btn-logout { background: transparent; border: 1px solid rgba(26,35,50,.3); color: rgba(26,35,50,.6); padding: 7px 14px; font-size: 12px; font-family: 'Inter', sans-serif; cursor: pointer; border-radius: 2px; }
-
-    .hero {
-      background: #f5f2ec;
-      padding: 72px 48px 64px;
-      border-bottom: 1px solid rgba(26,35,50,.1);
-    }
-    .eyebrow { color: #8fa8b8; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 14px; }
-    .hero h1 { font-family: 'Inter Tight', 'Inter', sans-serif; font-size: 48px; font-weight: 500; color: #1a2332; line-height: 1.2; max-width: 580px; }
-
-    .content { max-width: 720px; margin: 0 auto; padding: 72px 48px; }
-
-    .intro-block { display: grid; grid-template-columns: 120px 1fr; gap: 48px; align-items: start; margin-bottom: 64px; }
-    .avatar { width: 120px; height: 120px; border-radius: 50%; background: #1a2332; display: flex; align-items: center; justify-content: center; font-family: 'Inter Tight', 'Inter', sans-serif; font-size: 40px; color: #8fa8b8; flex-shrink: 0; }
-    .intro-text h2 { font-family: 'Inter Tight', 'Inter', sans-serif; font-size: 28px; color: #1a2332; margin-bottom: 6px; font-weight: 500; }
-    .intro-text p { color: #4a5568; font-size: 16px; line-height: 1.9; font-weight: 300; }
-
-    .cta-block { background: transparent; border: none; padding: 56px 48px; text-align: center; margin-top: 0; }
-    .cta-block h3 { font-family: 'Inter Tight', 'Inter', sans-serif; font-size: 26px; color: #1a2332; margin-bottom: 12px; font-weight: 500; }
-    .cta-block p { color: rgba(26,35,50,.5); font-size: 15px; margin-bottom: 28px; font-weight: 300; }
-    .cta-btn { background: #1a2332; border: none; color: #e8dfd0; padding: 13px 32px; font-size: 13px; font-family: 'Inter', sans-serif; font-weight: 500; letter-spacing: .8px; cursor: pointer; border-radius: 2px; text-decoration: none; display: inline-block; }
-
-    footer {
-      position: relative; background: #f5f2ec; padding: 20px 48px; display: flex; justify-content: space-between; align-items: center; border-top: none; margin-top: 80px; }
-    footer::before {
-      content: '';
-      position: absolute;
-      left: 48px;
-      right: 48px;
-      height: 1.5px;
-      background: #8fa8b8;
-      border-radius: 999px;
-      top: 0;
-    }
-    .footer-copy { color: rgba(26,35,50,.4); font-size: 12px; }
-    .footer-admin-btn { background: none; border: none; color: rgba(26,35,50,.25); font-size: 11px; cursor: pointer; font-family: 'Inter', sans-serif; }
-
-    /* Overlays */
-    .overlay { display: none; position: fixed; inset: 0; background: rgba(26,35,50,.45); z-index: 200; align-items: center; justify-content: center; }
-    .overlay.open { display: flex; }
-    .modal { background: #fff; border-radius: 4px; width: 100%; max-width: 480px; box-shadow: 0 16px 48px rgba(26,35,50,.18); }
-    .modal-wide { max-width: 640px; }
-    .modal-hdr { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; border-bottom: 1px solid #e0d9ce; }
-    .modal-hdr h2 { font-family: 'Inter Tight', 'Inter', sans-serif; font-size: 20px; font-weight: 500; }
-    .modal-close { background: none; border: none; cursor: pointer; color: rgba(26,35,50,.4); font-size: 20px; }
-    .modal-body { padding: 28px; }
-    .fg { margin-bottom: 18px; }
-    .fg label { display: block; font-size: 12px; font-weight: 500; color: #8fa8b8; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; }
-    .fg input[type="password"], .fg textarea { width: 100%; padding: 10px 14px; border: 1.5px solid #e0d9ce; border-radius: 4px; font-family: 'Inter', sans-serif; font-size: 14px; outline: none; }
-    .fg input[type="password"]:focus, .fg textarea:focus { border-color: #1a2332; }
-    .fg textarea { resize: vertical; min-height: 160px; line-height: 1.7; }
-    .err { display: none; color: #c05050; font-size: 13px; margin-top: 6px; }
-    .btn-primary-full { width: 100%; background: #1a2332; color: #e8dfd0; border: none; padding: 12px; font-size: 13px; font-family: 'Inter', sans-serif; font-weight: 500; letter-spacing: .6px; cursor: pointer; border-radius: 2px; }
-    .modal-ftr { padding: 16px 24px; border-top: 1px solid #f0ece5; display: flex; justify-content: flex-end; gap: 10px; }
-    .btn-save { background: #1a2332; color: #e8dfd0; border: none; padding: 10px 24px; font-size: 13px; font-family: 'Inter', sans-serif; font-weight: 500; cursor: pointer; border-radius: 2px; }
-    .btn-cancel { background: transparent; border: 1px solid #e0d9ce; color: #1a2332; padding: 10px 20px; font-size: 13px; font-family: 'Inter', sans-serif; cursor: pointer; border-radius: 2px; }
-
-    .hamburger { display: none; background: none; border: none; cursor: pointer; padding: 4px; color: #1a2332; }
-    .hamburger i { font-size: 22px; line-height: 1; }
-    .mobile-menu { display: none; background: #f5f2ec; border-bottom: 2px solid #1a2332; padding: 20px; flex-direction: column; gap: 20px; position: sticky; top: 59px; z-index: 49; }
-    .mobile-menu a { color: #1a2332; text-decoration: none; font-size: 18px; font-family: 'Inter Tight', 'Inter', sans-serif; }
-    .mobile-menu.open { display: flex; }
-    @media (max-width: 640px) {
-      nav, .content, footer, .hero { padding-left: 20px; padding-right: 20px; }
-      nav::after { left: 20px; right: 20px; }
-      footer::before { left: 20px; right: 20px; }
-      footer { flex-direction: column; gap: 8px; text-align: center; }
-      .hero { padding: 40px 20px 36px !important; }
-      .hero h1 { font-size: 30px; }
-      .content { padding: 40px 20px !important; }
-      .intro-block { grid-template-columns: 1fr; gap: 24px; }
-      .avatar { margin: 0 auto; }
-      .cta-block { padding: 36px 20px !important; }
-      .nav-links, .nav-tag { display: none !important; }
-      .hamburger { display: block; }
-      .overlay { padding: 10px; }
-    }
-  </style>
-  <script src="/social.js" defer></script>
-  <script src="/nav.js" defer></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Inter+Tight:wght@500;600;700;800&family=Anton&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/site.css">
-  <script>document.documentElement.classList.add('js');</script>
-  <style>
-    /* ── Neues Design: Geschichte ── */
-    .content { max-width: 880px; padding: 8px 32px 40px; }
-    .intro-block { display: block; background: #fff; border-radius: var(--radius); padding: 44px; margin: 0; }
-    .avatar { width: 120px; height: 120px; border-radius: 28px; font: 700 44px var(--head); margin-bottom: 26px; }
-    .intro-text h2 { font: 700 clamp(28px, 3vw, 40px)/1.08 var(--head); letter-spacing: -.035em; margin-bottom: 16px; }
-    .intro-text p { color: var(--ink-soft); font-size: 17px; line-height: 1.8; font-weight: 400; }
-    @media (max-width: 640px) { .content { padding: 0 16px 24px !important; } .intro-block { padding: 28px; } .avatar { margin: 0 0 22px; } }
-  </style>
+  <meta name="theme-color" content="#f5f2ec">
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://tanfmnfniphqqjnecbbm.supabase.co" crossorigin>
+  <link rel="stylesheet" href="/fonts/schriften.css">
+  <link rel="stylesheet" href="/site.css?v=4">
 </head>
 <body>
-
-<nav>
-  <a href="index.html" class="logo">HighQualityFoods</a>
-  <div class="nav-links">
-    <a href="index.html">Home</a>
-    <a href="rezepte.html">Rezepte</a>
-    <a href="blog.html">Blog</a>
-    <a href="about.html" class="active">About</a>
-    <a href="ernaehrungsplan.html">Ernährungsplan</a>
-  </div>
-  <div class="nav-end">
-    <div class="nav-right" id="nav-right"><span class="nav-tag"></span></div>
-    <a href="ernaehrungsplan.html" class="btn btn-accent nav-cta">Plan anfragen</a>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<nav class="nav" aria-label="Hauptmenü">
+  <div class="wrap nav-innen">
+    <a class="logo" href="/">High<span>Quality</span>Foods</a>
+    <div class="nav-links"><a href="/">Home</a><a href="/rezepte.html">Rezepte</a><a href="/blog.html">Blog</a><a href="/about.html" aria-current="page">About</a><a href="/ernaehrungsplan.html">Ernährungsplan</a></div>
+    <a class="btn btn-plan" href="/ernaehrungsplan.html#anfrage">Plan anfragen</a>
   </div>
 </nav>
 
-<header class="page-head">
-  <div class="kicker">Wer steckt dahinter</div>
-  <h1>About.</h1>
-</header>
-
-<div class="content">
-  <div class="intro-block">
-    <div class="avatar">L</div>
-    <div class="intro-text">
-      <h2>Hey, ich bin Leon.</h2>
-      <p id="about-text"></p>
-    </div>
-  </div>
-
-</div>
-
-<section class="cta-section">
-  <div class="cta-band">
-    <h2>Viel Spaß beim Kochen!</h2>
-    <p>Stöber durch die Rezepte und lass dich inspirieren.</p>
-    <a href="rezepte.html" class="btn btn-dark">Zu den Rezepten <i class="ti ti-arrow-right"></i></a>
+<main id="inhalt">
+<section class="seitenkopf">
+  <div class="wrap">
+    <h1>Angefangen hat alles in der Küche meiner Mom.</h1>
   </div>
 </section>
-
-<footer class="site-footer">
+<section class="geschichte">
   <div class="wrap">
-    <div class="foot-top">
-      <p class="foot-tag">Gesunde, alltagstaugliche Rezepte mit echten Zutaten — einfach erklärt und mit Liebe gemacht.</p>
-      <div class="foot-cols">
-        <div class="foot-col">
-          <h4>Entdecken</h4>
-          <a href="rezepte.html">Rezepte</a>
-          <a href="blog.html">Blog</a>
-          <a href="about.html">About</a>
-          <a href="ernaehrungsplan.html">Ernährungsplan</a>
-          <a href="newsletter.html">Newsletter</a>
-        </div>
-        <div class="foot-col">
-          <h4>Folgen</h4>
-          <a href="https://www.instagram.com/highqualityfoods.de/" target="_blank" rel="noopener">Instagram</a>
-          <a href="https://www.tiktok.com/@highqualityfoods" target="_blank" rel="noopener">TikTok</a>
-          <a href="mailto:kontakt@highqualityfoods.de">E-Mail</a>
-        </div>
-        <div class="foot-col">
-          <h4>Bezahlen</h4>
-          <span>Überweisung</span>
-          <span>Bitcoin (⚡ Lightning)<button type="button" class="ln-i" popovertarget="ln-info" aria-label="Was ist Bitcoin Lightning?">i</button></span>
-        </div>
+    <div class="text">
+      <p>Hey, ich bin Leon — aber ehrlich gesagt fängt diese Geschichte nicht bei mir an. Sie fängt in der Küche meiner Mom an.</p>
+      <p>Meine Mom hat nie Kalorien gezählt. Sie hat nie einem Trend hinterhergekocht. Sie hat einfach über Jahrzehnte gelernt, wie man aus echten Zutaten etwas macht, das gut tut und richtig schmeckt. Ohne Schnickschnack und mit echten Zutaten.</p>
+      <p>Irgendwann wurde mir klar: Diese Rezepte sind zu wertvoll, um in unserer Küche zu bleiben. Also habe ich angefangen, sie aufzuschreiben, zu fotografieren und zu teilen. Genau so, wie sie sie macht.</p>
+      <p>HighQualityFoods ist nichts anderes als das — die Rezepte meiner Mom, für alle zugänglich. Damit gesunde, ehrliche Küche nicht kompliziert sein muss, sondern einfach schmeckt. So wie zuhause.</p>
+      <p>Viel Spaß beim kochen und Danke Mama❤️</p>
+    </div>
+    <img class="portrait" src="/img/leon.jpg" alt="Leon" width="800" height="1067">
+    <ul class="kurz">
+        <li><span class="zahl">4x</span><span>pro Woche Fußball</span></li>
+        <li><span class="zahl">3x</span><span>pro Woche Gym</span></li>
+        <li><span class="zahl"><span data-rezeptzahl>32</span></span><span>Rezepte zum Nachkochen</span></li>
+    </ul>
+  </div>
+</section>
+<section class="einladung">
+  <div class="wrap">
+    <aside class="werbung">
+      <div><h2>Soll ich dir auch einen Plan zusammenstellen?</h2><p>30 Gerichte für 4 Wochen, passend zu deinem Alltag. 64,99 € einmalig.</p></div>
+      <a class="btn btn-plan btn-gross" href="/ernaehrungsplan.html#anfrage">Plan anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap">
+    <div class="spalten">
+      <p class="marke">HighQualityFoods</p>
+      <div>
+        <h2>Entdecken</h2>
+        <a href="/ernaehrungsplan.html">Ernährungsplan</a>
+        <a href="/ernaehrungsplan-taunusstein.html">Ernährungsplan Taunusstein</a>
+        <a href="/rezepte.html">Rezepte</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/about.html">About</a>
+        <a href="/newsletter.html">Newsletter</a>
+      </div>
+      <div>
+        <h2>Kontakt</h2>
+        <a href="mailto:kontakt@highqualityfoods.de">E-Mail</a>
+        <a href="https://www.instagram.com/highqualityfoods.de/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@highqualityfoods" target="_blank" rel="noopener">TikTok</a>
+      </div>
+      <div>
+        <h2>Bezahlen</h2>
+        <span class="zeile">Überweisung</span>
+        <span class="zeile">Bitcoin (Lightning)<button type="button" class="ln-i" popovertarget="ln-info" aria-label="Was ist Bitcoin Lightning?">i</button></span>
       </div>
     </div>
-    <div class="wordmark">High<span>Quality</span>Foods</div>
-    <div class="foot-bottom">
-      <span>© 2026 HighQualityFoods — Mit Liebe gemacht. &nbsp;·&nbsp; <a href="impressum.html">Impressum &amp; Datenschutz</a> &nbsp;·&nbsp; <a href="agb.html">AGB &amp; Widerruf</a> &nbsp;·&nbsp; <a href="#" onclick="hqfCookieSettings();return false;">Cookie-Einstellungen</a></span>
+    <div class="recht">
+      <span>© 2026 HighQualityFoods</span>
+      <a href="/impressum.html">Impressum &amp; Datenschutz</a>
+      <a href="/agb.html">AGB &amp; Widerruf</a>
+      <a href="#" onclick="hqfCookieSettings();return false;">Cookie-Einstellungen</a>
     </div>
   </div>
 </footer>
 
-<script>
-  const DEFAULT_TEXT = 'Mein Name ist Leon und ich mache es kurz und knapp. Meine Mom macht sehr gesundes und vor allem leckeres Essen und ich möchte den Rezepten eine Plattform geben und mein Glück teilen. Hier findest du einfache, gesunde, süße, salzige und natürlich sehr leckere Rezepte. Ob Frühstück, Mittag- oder Abendessen oder einen Snack zwischendurch. Das wars schon, viel Spaß beim Zubereiten :)';
-
-
-  // ── Render about text ──
-  function renderAbout() {
-    const text = localStorage.getItem('hqf_about') || DEFAULT_TEXT;
-    document.getElementById('about-text').textContent = text;
-  }
-
-
-  renderAbout();
-</script>
+<script src="/data.js"></script>
+<script src="/config.js"></script>
+<script src="/db.js"></script>
+<script src="/recipe-pages.js"></script>
+<script src="/blog-pages.js"></script>
+<script src="/site.js?v=4"></script>
+<script src="/nav.js"></script>
+<script src="/consent.js?v=2" defer></script>
 </body>
 </html>

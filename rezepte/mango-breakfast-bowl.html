@@ -6,6 +6,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f2ec">
   <title>Mango-breakfast-Bowl 🥭 | HighQualityFoods</title>
   <meta name="description" content="Natürlicher Frischekick am morgen, auch ein guter Sommersnack an heißen Tagen ☀️">
   <link rel="canonical" href="https://highqualityfoods.de/rezepte/mango-breakfast-bowl.html">
@@ -14,9 +15,11 @@
   <meta property="og:description" content="Natürlicher Frischekick am morgen, auch ein guter Sommersnack an heißen Tagen ☀️">
   <meta property="og:url" content="https://highqualityfoods.de/rezepte/mango-breakfast-bowl.html">
   <meta property="og:image" content="https://tanfmnfniphqqjnecbbm.supabase.co/storage/v1/object/public/image/1783678138221-a0v4bsi9u9.jpg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Inter+Tight:wght@500;600;700;800&family=Anton&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://tanfmnfniphqqjnecbbm.supabase.co" crossorigin>
+  <link rel="stylesheet" href="/fonts/schriften.css">
+  <link rel="stylesheet" href="/site.css?v=4">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org/",
@@ -62,508 +65,92 @@
   }
 }
   </script>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Inter', sans-serif; background: #f5f2ec; color: #1a2332; min-height: 100vh; }
-
-    nav {
-      background: #f5f2ec;
-      border-bottom: none;
-      padding: 18px 48px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 50;
-    }
-    nav::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 48px;
-      right: 48px;
-      height: 1.5px;
-      background: #8fa8b8;
-      border-radius: 999px;
-    }
-    .logo { font-family: 'Inter Tight', 'Inter', sans-serif; font-size: 20px; color: #1a2332; text-decoration: none; }
-    .logo span { color: #8fa8b8; }
-    .nav-links { display: flex; gap: 28px; align-items: center; position: absolute; left: 50%; transform: translateX(-50%); }
-    .nav-links a { color: rgba(26,35,50,.45); text-decoration: none; font-size: 14px; transition: color .15s; }
-    .nav-links a:hover { color: #1a2332; }
-    .nav-tag { color: rgba(26,35,50,.35); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; }
-
-    /* ── Horizontal layout ── */
-    .recipe-layout {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      min-height: calc(100vh - 62px);
-    }
-
-    /* Left: sticky image */
-    .recipe-img-col {
-      position: sticky;
-      top: 62px;
-      height: calc(100vh - 62px);
-      background: #f5f2ec;
-      border-right: 1px solid rgba(26,35,50,.1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 40px;
-    }
-    .recipe-img-wrap {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .recipe-img {
-      width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-      border-radius: 20px;
-      display: block;
-      box-shadow: 0 8px 32px rgba(26,35,50,.13), 0 2px 8px rgba(26,35,50,.07);
-    }
-    .recipe-img-ph {
-      font-size: 96px;
-      opacity: .2;
-    }
-
-    /* Right: scrollable content */
-    .recipe-info-col {
-      padding: 52px 56px 80px;
-      overflow-y: auto;
-    }
-
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: #8fa8b8;
-      font-size: 13px;
-      text-decoration: none;
-      margin-bottom: 28px;
-      transition: color .15s;
-    }
-    .back-link:hover { color: #1a2332; }
-
-    .eyebrow {
-      color: #8fa8b8;
-      font-size: 11px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-
-    .recipe-title {
-      font-family: 'Inter Tight', 'Inter', sans-serif;
-      font-size: 36px;
-      font-weight: 500;
-      color: #1a2332;
-      line-height: 1.2;
-      margin-bottom: 20px;
-    }
-
-    .recipe-meta {
-      display: flex;
-      gap: 20px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
-    }
-    .recipe-meta span {
-      color: #8fa8b8;
-      font-size: 13px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .recipe-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 32px; }
-    .pill {
-      background: #f0ece5;
-      color: #6b7f8f;
-      font-size: 11px;
-      padding: 4px 12px;
-      border-radius: 2px;
-    }
-
-    .divider { border: none; border-top: 1px solid #e0d9ce; margin: 28px 0; }
-
-    .section-label {
-      font-size: 10px;
-      font-weight: 500;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      color: #8fa8b8;
-      margin-bottom: 14px;
-    }
-
-    .desc-text {
-      color: #4a5568;
-      font-size: 15px;
-      line-height: 1.9;
-      font-weight: 300;
-      margin-bottom: 28px;
-    }
-
-    .ingredients-list { list-style: none; margin-bottom: 32px; }
-    .ingredients-list li {
-      color: #1a2332;
-      font-size: 14px;
-      line-height: 1.7;
-      padding: 7px 0;
-      border-bottom: 1px solid #f0ece5;
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-    }
-    .ingredients-list li::before { content: '—'; color: #8fa8b8; flex-shrink: 0; }
-
-    .step-item { margin-bottom: 22px; }
-    .step-heading {
-      font-family: 'Inter Tight', 'Inter', sans-serif;
-      font-size: 16px;
-      font-weight: 500;
-      color: #1a2332;
-      margin-bottom: 6px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .step-num {
-      background: #1a2332;
-      color: #e8dfd0;
-      font-family: 'Inter', sans-serif;
-      font-size: 10px;
-      font-weight: 500;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .step-text {
-      color: #4a5568;
-      font-size: 14px;
-      line-height: 1.85;
-      font-weight: 300;
-      padding-left: 32px;
-    }
-
-    .share-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: transparent;
-      border: 1.5px solid #1a2332;
-      color: #1a2332;
-      font-size: 12px;
-      font-family: 'Inter', sans-serif;
-      font-weight: 500;
-      letter-spacing: .8px;
-      text-transform: uppercase;
-      padding: 9px 20px;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: background .15s, color .15s;
-      margin-bottom: 28px;
-    }
-    .share-btn:hover { background: #1a2332; color: #e8dfd0; }
-    .pdf-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #1a2332;
-      border: 1.5px solid #1a2332;
-      color: #e8dfd0;
-      font-size: 12px;
-      font-family: 'Inter', sans-serif;
-      font-weight: 500;
-      letter-spacing: .8px;
-      text-transform: uppercase;
-      padding: 9px 20px;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: opacity .15s;
-      margin-bottom: 28px;
-      margin-left: 10px;
-    }
-    .pdf-btn:hover { opacity: .82; }
-    .fav-detail-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: none;
-      border: none;
-      color: #c0b8ae;
-      font-size: 12px;
-      font-family: 'Inter', sans-serif;
-      font-weight: 500;
-      letter-spacing: .8px;
-      text-transform: uppercase;
-      padding: 9px 12px;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: color .15s;
-      margin-bottom: 28px;
-      margin-left: 4px;
-    }
-    .fav-detail-btn:hover, .fav-detail-btn.active { color: #e07070; }
-
-    @media print {
-      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; box-sizing: border-box; }
-
-      /* Alles ausblenden außer #page */
-      body > *:not(#page) { display: none !important; }
-      body { margin: 0; padding: 0; background: #fff; font-family: 'Inter', sans-serif; font-size: 11px; color: #1a2332; }
-      #page { display: block !important; margin: 0; padding: 0; }
-
-      /* Originallayout komplett überschreiben */
-      .recipe-layout {
-        display: block !important;
-        padding: 0 !important;
-        max-width: 100% !important;
-        gap: 0 !important;
-      }
-      .recipe-img-col, .recipe-info-col {
-        position: static !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        height: auto !important;
-      }
-
-      /* Alles unnötige verstecken */
-      .share-btn, .pdf-btn, .share-toast, .back-link,
-      .recipe-tags, .divider, hr, #footer-admin-btn { display: none !important; }
-
-      /* ── BILD: kompakt oben ── */
-      .recipe-img-wrap { height: 200px; overflow: hidden; width: 100%; }
-      .recipe-img { width: 100%; height: 200px; object-fit: cover; display: block; }
-      .recipe-img-ph { display: none !important; }
-
-      /* ── HEADER: Titel + Meta ── */
-      .recipe-info-col { padding: 14px 20px 0 !important; }
-      .back-link { display: none !important; }
-      .eyebrow { font-size: 9px; letter-spacing: 2px; color: #8fa8b8; margin-bottom: 3px; display: block; }
-      .recipe-title { font-size: 20px !important; margin: 0 0 8px !important; line-height: 1.2; }
-      .recipe-meta { display: flex !important; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1.5px solid #1a2332; }
-      .recipe-meta span { font-size: 10px; color: #1a2332; display: flex; align-items: center; gap: 4px; }
-      .recipe-tags { display: none; }
-      .desc-text { font-size: 10px; color: #4a5568; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
-
-      /* ── ZWEI SPALTEN: Zutaten | Zubereitung ── */
-      .print-cols {
-        display: grid !important;
-        grid-template-columns: 1fr 2fr;
-        gap: 16px;
-        margin-top: 10px;
-      }
-
-      /* Verstecke originale divider zwischen Sektionen */
-      .divider { display: none !important; }
-
-      /* Labels */
-      .section-label { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: #8fa8b8; margin: 0 0 6px; font-weight: 600; display: block; }
-
-      /* Zutaten */
-      .ingredients-list { font-size: 10px; line-height: 1.7; padding-left: 14px; margin: 0; }
-
-      /* Zubereitung Steps */
-      .recipe-info-col strong { font-size: 10px !important; margin-top: 6px !important; }
-      .recipe-info-col span[style*="color:#4a5568"] { font-size: 10px !important; }
-
-      /* HQF Branding */
-      #page::after {
-        content: 'highqualityfoods.de';
-        display: block;
-        margin-top: 10px;
-        padding-top: 8px;
-        border-top: 1px solid #e0d9ce;
-        font-size: 9px;
-        color: #8fa8b8;
-        text-align: center;
-        letter-spacing: 1px;
-      }
-    }
-    .share-toast {
-      display: inline-block;
-      margin-left: 12px;
-      font-size: 12px;
-      color: #8fa8b8;
-      opacity: 0;
-      transition: opacity .3s;
-    }
-    .share-toast.show { opacity: 1; }
-
-    footer {
-      position: relative;
-      background: #f5f2ec;
-      border-top: none;
-      padding: 18px 48px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    footer::before {
-      content: '';
-      position: absolute;
-      left: 48px;
-      right: 48px;
-      height: 1.5px;
-      background: #8fa8b8;
-      border-radius: 999px;
-      top: 0;
-    }
-    .footer-copy { color: rgba(26,35,50,.4); font-size: 12px; }
-
-    .not-found { text-align: center; padding: 120px 48px; }
-    .not-found h2 { font-family: 'Inter Tight', 'Inter', sans-serif; font-size: 28px; color: #1a2332; margin-bottom: 12px; }
-    .not-found p { color: #8fa8b8; margin-bottom: 24px; }
-    .not-found a { color: #1a2332; font-size: 13px; text-decoration: underline; }
-
-    .hamburger { display: none; background: none; border: none; cursor: pointer; padding: 4px; color: #1a2332; }
-    .hamburger i { font-size: 22px; line-height: 1; }
-    .mobile-menu { display: none; background: #f5f2ec; border-bottom: 2px solid #1a2332; padding: 20px; flex-direction: column; gap: 20px; position: sticky; top: 59px; z-index: 49; }
-    .mobile-menu a { color: #1a2332; text-decoration: none; font-size: 18px; font-family: 'Inter Tight', 'Inter', sans-serif; }
-    .mobile-menu.open { display: flex; }
-    @media (max-width: 800px) {
-      .recipe-layout { grid-template-columns: 1fr; }
-      .recipe-img-col { position: relative; top: 0; height: 260px; border-right: none; border-bottom: 1px solid rgba(26,35,50,.1); padding: 20px; }
-      .recipe-info-col { padding: 28px 20px 48px; }
-      nav, footer { padding-left: 20px; padding-right: 20px; }
-      nav::after { left: 20px; right: 20px; }
-      footer::before { left: 20px; right: 20px; }
-      footer { flex-direction: column; gap: 8px; text-align: center; }
-      .nav-links, .nav-tag { display: none !important; }
-      .hamburger { display: block; }
-    }
-      @media (max-width: 900px) { .nav-links { display: none !important; } .hamburger { display: block !important; } }
-    /* ── Neues Design: Rezeptseite (gilt auch für /rezepte/*.html) ── */
-    @media screen {
-      .recipe-layout { max-width: 1280px; margin: 0 auto; padding: 0 32px 40px; gap: 48px; min-height: 0; }
-      .recipe-img-col { top: 96px; height: calc(100vh - 120px); padding: 0; border-right: none; background: transparent; }
-      .recipe-img-wrap { border-radius: var(--radius, 28px); overflow: hidden; background: #e8dfd0; }
-      .recipe-img { width: 100%; height: 100%; max-height: none; object-fit: cover; border-radius: 0; box-shadow: none; }
-      .recipe-info-col { padding: 16px 0 40px; overflow: visible; }
-      .back-link { background: #fff; border: 1px solid rgba(26,35,50,.1); color: #1a2332; padding: 10px 16px; border-radius: 999px; font-weight: 500; }
-      .back-link:hover { background: #1a2332; color: #fff; }
-      .eyebrow { color: #6b7f8f; font-size: 12px; font-weight: 600; letter-spacing: .14em; margin-bottom: 14px; }
-      .recipe-title { font-size: clamp(34px, 4.4vw, 56px); font-weight: 700; letter-spacing: -.04em; line-height: 1.04; }
-      .recipe-meta span { background: #fff; border: 1px solid rgba(26,35,50,.1); color: #1a2332; padding: 8px 14px; border-radius: 999px; font-size: 14px; }
-      .recipe-meta { gap: 8px; }
-      .pill { background: transparent; border: 1px solid rgba(26,35,50,.12); color: #6b7f8f; font-size: 12px; padding: 5px 12px; border-radius: 999px; }
-      .section-label { color: #6b7f8f; font-size: 12px; font-weight: 600; letter-spacing: .14em; }
-      .desc-text { font-size: 17px; line-height: 1.75; font-weight: 400; color: #4a5568; }
-      .divider { border-top-color: rgba(26,35,50,.1); }
-      .ingredients-list { background: #fff; border-radius: 24px; padding: 10px 24px; }
-      .ingredients-list li { font-size: 15px; padding: 11px 0; border-bottom-color: rgba(26,35,50,.07); }
-      .ingredients-list li:last-child { border-bottom: none; }
-      .ingredients-list li::before { content: ''; width: 6px; height: 6px; margin-top: 9px; border-radius: 50%; background: #8fa8b8; }
-      .step-item { margin-bottom: 26px; }
-      .step-heading { font-size: 18px; font-weight: 600; letter-spacing: -.015em; gap: 14px; }
-      .step-num { background: none; color: #8fa8b8; font: 400 30px/1 'Anton', sans-serif; width: auto; height: auto; border-radius: 0; }
-      .step-text { font-size: 15px; font-weight: 400; line-height: 1.75; padding-left: 0; margin-top: 4px; }
-      .share-btn, .pdf-btn, .fav-detail-btn { border-radius: 999px; text-transform: none; letter-spacing: 0; font-size: 14px; padding: 13px 20px; }
-      .share-btn { border: 1px solid rgba(26,35,50,.15); background: #fff; }
-    }
-    @media screen and (max-width: 800px) {
-      .recipe-layout { padding: 0 16px 24px; gap: 24px; }
-      .recipe-img-col { position: relative; top: 0; height: auto; padding: 0; border-bottom: none; }
-      .recipe-img-wrap { aspect-ratio: 4 / 3; height: auto; }
-      .recipe-info-col { padding: 0 0 24px; }
-      .recipe-title { font-size: 34px !important; }
-    }
-  </style>
-  <link rel="stylesheet" href="/site.css">
-  <script>document.documentElement.classList.add('js');</script>
-  <script src="/consent.js" defer></script>
-  <script src="/social.js" defer></script>
-  <script src="/nav.js" defer></script>
-  <script src="/share.js" defer></script>
 </head>
 <body>
-<nav>
-  <a href="/index.html" class="logo">HighQualityFoods</a>
-  <div class="nav-links">
-    <a href="/index.html">Home</a>
-    <a href="/rezepte.html" class="active">Rezepte</a>
-    <a href="/blog.html">Blog</a>
-    <a href="/about.html">About</a>
-    <a href="/ernaehrungsplan.html">Ernährungsplan</a>
-  </div>
-  <div class="nav-end">
-    <div class="nav-right" id="nav-right"><span class="nav-tag"></span></div>
-    <a href="/ernaehrungsplan.html" class="btn btn-accent nav-cta">Plan anfragen</a>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<nav class="nav" aria-label="Hauptmenü">
+  <div class="wrap nav-innen">
+    <a class="logo" href="/">High<span>Quality</span>Foods</a>
+    <div class="nav-links"><a href="/">Home</a><a href="/rezepte.html" aria-current="page">Rezepte</a><a href="/blog.html">Blog</a><a href="/about.html">About</a><a href="/ernaehrungsplan.html">Ernährungsplan</a></div>
+    <a class="btn btn-plan" href="/ernaehrungsplan.html#anfrage">Plan anfragen</a>
   </div>
 </nav>
 
-<div id="page">
-  <div class="recipe-layout">
-    <div class="recipe-img-col">
-      <div class="recipe-img-wrap"><img class="recipe-img" src="https://tanfmnfniphqqjnecbbm.supabase.co/storage/v1/object/public/image/1783678138221-a0v4bsi9u9.jpg" alt="Mango-breakfast-Bowl 🥭"></div>
-    </div>
-    <div class="recipe-info-col">
-      <a href="/rezepte.html" class="back-link"><i class="ti ti-arrow-left"></i> Alle Rezepte</a>
-      <div class="eyebrow">Frühstück</div>
-      <h1 class="recipe-title">Mango-breakfast-Bowl 🥭</h1>
-      <div style="display:inline-flex;align-items:center;gap:6px;font-weight:500;font-size:14px;color:#8fa8b8;margin:0 0 14px;"><i class="ti ti-heart" style="font-size:14px;"></i>Aus Mamas Küche</div>
-      <div class="recipe-meta"><span><i class="ti ti-clock"></i>10 Min</span><span><i class="ti ti-users"></i>1 Person</span><span><i class="ti ti-flame"></i>380 kcal</span><span><i class="ti ti-meat"></i>5g</span><span><i class="ti ti-bread"></i>12g</span></div>
-      <div class="recipe-tags"><span class="pill">Vegan</span><span class="pill">Frozen</span></div>
-      <div class="section-label">Beschreibung</div><p class="desc-text">Natürlicher Frischekick am morgen, auch ein guter Sommersnack an heißen Tagen ☀️</p><hr class="divider">
-      <div class="print-cols">
-        <div><div class="section-label">Zutaten</div><ul class="ingredients-list"><li>Gefrorene Mango</li><li>Chia Samen</li><li>Nektarine</li><li>Mandeln</li><li>Walnuss</li><li>1/2 Banane</li></ul></div>
-        <div><div class="section-label">Zubereitung</div><div><div class="step-item"><div class="step-heading"><span class="step-num">1</span>Vorbereitung</div><div class="step-text">Die gefrorene Mango mit einem glas Wasser dazu in den Mixer schmeissen, umso weniger Wasser umso dickflüssiger, also nicht zu viel Wasser dazugeben!</div></div><div class="step-item"><div class="step-heading"><span class="step-num">2</span>Hauptteil</div><div class="step-text">Obst schneiden und alles in der Bowl anrichten :)<br>Schon hast du ein gesundes Frühstück sowie Energie und Frische über den Tag🌅</div></div></div></div>
+<main id="inhalt">
+<article class="rezept">
+  <div class="wrap">
+    <div class="rezept-raster" id="rezept" data-id="1783678594272">
+      <div class="bild"><span class="teller"><img style="--b:121.29%;--x:-8.49%;--y:-37.74%" src="https://tanfmnfniphqqjnecbbm.supabase.co/storage/v1/object/public/image/1783678138221-a0v4bsi9u9.jpg" fetchpriority="high" alt="Mango-breakfast-Bowl"></span></div>
+      <div>
+        <p class="zu-allen"><a href="/rezepte.html">Alle Rezepte</a></p>
+        <h1>Mango-breakfast-Bowl</h1>
+        <p class="lead" style="margin-top:16px">Natürlicher Frischekick am morgen, auch ein guter Sommersnack an heißen Tagen</p>
+        <div class="werte"><div><b class="zahl">10 Min.</b><span>Zubereitung</span></div><div><b class="zahl">1 Person</b><span>Portionen</span></div><div><b class="zahl">380</b><span>kcal</span></div><div><b class="zahl">5 g</b><span>Eiweiß</span></div></div>
+        <p class="klein leise rest">Pro Portion außerdem 12 g Kohlenhydrate.</p>
+        <div class="aktionen"><button type="button" data-merken aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500S3.500 15.500 3.500 9.300A4.700 4.700 0 0 1 12 6.600a4.700 4.700 0 0 1 8.500 2.700c0 6.200-8.500 11.200-8.500 11.200z"/></svg><span>Merken</span></button><button type="button" data-teilen>Teilen</button><button type="button" data-drucken>Als PDF speichern</button></div>
+        <h2>Zutaten</h2>
+        <ul class="zutaten"><li><label><input type="checkbox"><span>Gefrorene Mango</span></label></li><li><label><input type="checkbox"><span>Chia Samen</span></label></li><li><label><input type="checkbox"><span>Nektarine</span></label></li><li><label><input type="checkbox"><span>Mandeln</span></label></li><li><label><input type="checkbox"><span>Walnuss</span></label></li><li><label><input type="checkbox"><span>1/2 Banane</span></label></li></ul>
+        <h2>Zubereitung</h2>
+        <ol class="schritte"><li><div><h3>Vorbereitung</h3><p>Die gefrorene Mango mit einem glas Wasser dazu in den Mixer schmeissen, umso weniger Wasser umso dickflüssiger, also nicht zu viel Wasser dazugeben!</p></div></li><li><div><h3>Hauptteil</h3><p>Obst schneiden und alles in der Bowl anrichten :)
+Schon hast du ein gesundes Frühstück sowie Energie und Frische über den Tag🌅</p></div></li></ol>
       </div>
-      <hr class="divider">
-      <button class="share-btn" onclick="shareRecipe()"><i class="ti ti-share"></i> Rezept teilen</button>
-      <button class="pdf-btn" onclick="window.print()"><i class="ti ti-file-type-pdf"></i> Als PDF speichern</button>
-      <span class="share-toast" id="share-toast">Link kopiert!</span>
     </div>
   </div>
-</div>
-
-<footer class="site-footer">
+</article>
+<section class="einladung">
   <div class="wrap">
-    <div class="foot-top">
-      <p class="foot-tag">Gesunde, alltagstaugliche Rezepte mit echten Zutaten — einfach erklärt und mit Liebe gemacht.</p>
-      <div class="foot-cols">
-        <div class="foot-col">
-          <h4>Entdecken</h4>
-          <a href="/rezepte.html">Rezepte</a>
-          <a href="/blog.html">Blog</a>
-          <a href="/about.html">About</a>
-          <a href="/ernaehrungsplan.html">Ernährungsplan</a>
-          <a href="/newsletter.html">Newsletter</a>
-        </div>
-        <div class="foot-col">
-          <h4>Folgen</h4>
-          <a href="https://www.instagram.com/highqualityfoods.de/" target="_blank" rel="noopener">Instagram</a>
-          <a href="https://www.tiktok.com/@highqualityfoods" target="_blank" rel="noopener">TikTok</a>
-          <a href="mailto:kontakt@highqualityfoods.de">E-Mail</a>
-        </div>
-        <div class="foot-col">
-          <h4>Bezahlen</h4>
-          <span>Überweisung</span>
-          <span>Bitcoin (⚡ Lightning)<button type="button" class="ln-i" popovertarget="ln-info" aria-label="Was ist Bitcoin Lightning?">i</button></span>
-        </div>
+    <aside class="werbung">
+      <div><h2>30 Gerichte wie dieses, passend zu deinem Alltag.</h2><p>Dein Ernährungsplan für 4 Wochen. 64,99 € einmalig, kein Abo.</p></div>
+      <a class="btn btn-plan btn-gross" href="/ernaehrungsplan.html#anfrage">Plan anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </aside>
+  </div>
+</section>
+<section class="uebersicht">
+  <div class="wrap">
+    <h2>Noch mehr davon</h2>
+    <div class="gerichte"><a class="gericht" href="/rezepte/kokos-porridge.html"><span class="teller"><img class="rund" src="https://tanfmnfniphqqjnecbbm.supabase.co/storage/v1/object/public/image/1783637610143-obvdcg0ajg8.jpg" loading="lazy" alt=""></span><h3>Kokos Porridge</h3><p>10 Min.</p></a><a class="gericht" href="/rezepte/veganes-porridge-mit-7-zutaten.html"><span class="teller"><img class="rund" src="https://tanfmnfniphqqjnecbbm.supabase.co/storage/v1/object/public/image/1783637110448-0o5p8a8whb6c.jpg" loading="lazy" alt=""></span><h3>Veganes Porridge mit 7 Zutaten</h3><p>10 Min.</p></a><a class="gericht" href="/rezepte/fruchtige-fruehstuecks-bowl-mit-beeren-joghurt-knusprigen-toppings.html"><span class="teller"><img style="--b:105.14%;--x:-2.34%;--y:-22.08%" src="https://tanfmnfniphqqjnecbbm.supabase.co/storage/v1/object/public/image/1783512660984-4d3rozuudmt.jpg" loading="lazy" alt=""></span><h3>Fruchtige Frühstücks-bowl mit Beeren, Joghurt &amp; knusprigen Toppings</h3><p>5 Min.</p></a><a class="gericht" href="/rezepte/everyday-herbst-bowl.html"><span class="teller"><img class="rund" src="https://tanfmnfniphqqjnecbbm.supabase.co/storage/v1/object/public/image/1793555337769-apwzzzob1ea.jpg" loading="lazy" alt=""></span><h3>Everyday Herbst-Bowl</h3><p>10 Min.</p></a></div>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap">
+    <div class="spalten">
+      <p class="marke">HighQualityFoods</p>
+      <div>
+        <h2>Entdecken</h2>
+        <a href="/ernaehrungsplan.html">Ernährungsplan</a>
+        <a href="/ernaehrungsplan-taunusstein.html">Ernährungsplan Taunusstein</a>
+        <a href="/rezepte.html">Rezepte</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/about.html">About</a>
+        <a href="/newsletter.html">Newsletter</a>
+      </div>
+      <div>
+        <h2>Kontakt</h2>
+        <a href="mailto:kontakt@highqualityfoods.de">E-Mail</a>
+        <a href="https://www.instagram.com/highqualityfoods.de/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@highqualityfoods" target="_blank" rel="noopener">TikTok</a>
+      </div>
+      <div>
+        <h2>Bezahlen</h2>
+        <span class="zeile">Überweisung</span>
+        <span class="zeile">Bitcoin (Lightning)<button type="button" class="ln-i" popovertarget="ln-info" aria-label="Was ist Bitcoin Lightning?">i</button></span>
       </div>
     </div>
-    <div class="wordmark">High<span>Quality</span>Foods</div>
-    <div class="foot-bottom">
-      <span>© 2026 HighQualityFoods — Mit Liebe gemacht. &nbsp;·&nbsp; <a href="/impressum.html">Impressum &amp; Datenschutz</a> &nbsp;·&nbsp; <a href="/agb.html">AGB &amp; Widerruf</a> &nbsp;·&nbsp; <a href="#" onclick="hqfCookieSettings();return false;">Cookie-Einstellungen</a></span>
+    <div class="recht">
+      <span>© 2026 HighQualityFoods</span>
+      <a href="/impressum.html">Impressum &amp; Datenschutz</a>
+      <a href="/agb.html">AGB &amp; Widerruf</a>
+      <a href="#" onclick="hqfCookieSettings();return false;">Cookie-Einstellungen</a>
     </div>
   </div>
 </footer>
 
-<script>
-  const SHARE_DATA = {"title": "Mango-breakfast-Bowl 🥭", "img": "https://tanfmnfniphqqjnecbbm.supabase.co/storage/v1/object/public/image/1783678138221-a0v4bsi9u9.jpg", "category": "Frühstück", "time": "10 Min", "kcal": "380 kcal", "protein": "5g", "url": "https://highqualityfoods.de/rezepte/mango-breakfast-bowl.html"};
-  function shareRecipe() { HQFShare.open(SHARE_DATA); }
-</script>
+<script type="application/json" id="teilen">{"title": "Mango-breakfast-Bowl 🥭", "img": "https://tanfmnfniphqqjnecbbm.supabase.co/storage/v1/object/public/image/1783678138221-a0v4bsi9u9.jpg", "category": "Frühstück", "time": "10 Min", "kcal": "380 kcal", "protein": "5g", "url": "https://highqualityfoods.de/rezepte/mango-breakfast-bowl.html"}</script>
+<script src="/share.js"></script>
+<script src="/site.js?v=4"></script>
+<script src="/nav.js"></script>
+<script src="/consent.js?v=2" defer></script>
 </body>
 </html>

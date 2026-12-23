@@ -2,193 +2,12 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <meta name="description" content="Dein persönlicher Ernährungsplan von HighQualityFoods — fülle den Fragebogen aus und erhalte einen Vorschlag, der zu deinem Alltag und Geschmack passt.">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Individueller Ernährungsplan | HighQualityFoods</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
-  <script src="data.js"></script>
-  <script src="config.js"></script>
-  <script src="db.js"></script>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Inter', sans-serif; background: #f5f2ec; color: #1a2332; min-height: 100vh; }
-
-    nav { background: #f5f2ec; padding: 18px 48px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 50; }
-    nav::after { content: ''; position: absolute; bottom: 0; left: 48px; right: 48px; height: 1.5px; background: #8fa8b8; border-radius: 999px; }
-    .logo { font-family: 'Inter Tight', 'Inter', sans-serif; font-size: 20px; color: #1a2332; letter-spacing: .3px; text-decoration: none; }
-    .logo span { color: #8fa8b8; }
-    .nav-links { display: flex; gap: 28px; align-items: center; position: absolute; left: 50%; transform: translateX(-50%); }
-    .nav-links a { color: rgba(26,35,50,.45); text-decoration: none; font-size: 14px; transition: color .15s; }
-    .nav-links a:hover, .nav-links a.active { color: #1a2332; }
-    .nav-right { display: flex; align-items: center; gap: 16px; }
-    .nav-tag { color: rgba(26,35,50,.35); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; }
-    .hamburger { display: none; background: none; border: none; color: #1a2332; font-size: 22px; cursor: pointer; }
-    .admin-badge { background: transparent; border: 1px solid #1a2332; color: #1a2332; font-size: 10px; letter-spacing: 1.5px; padding: 5px 10px; border-radius: 2px; text-transform: uppercase; }
-    .btn-logout { background: transparent; border: 1px solid rgba(26,35,50,.25); color: rgba(26,35,50,.55); padding: 8px 14px; font-size: 11px; font-family: 'Inter', sans-serif; cursor: pointer; border-radius: 2px; }
-    .mobile-menu { display: none; background: #f5f2ec; border-bottom: 2px solid #1a2332; padding: 20px; flex-direction: column; gap: 20px; position: sticky; top: 59px; z-index: 49; }
-    .mobile-menu a { color: #1a2332; text-decoration: none; font-size: 18px; font-family: 'Inter Tight', 'Inter', sans-serif; }
-    .mobile-menu.open { display: flex; }
-
-    .wrap { max-width: 720px; margin: 0 auto; padding: 56px 24px 100px; }
-
-    .fb-head { text-align: center; margin-bottom: 48px; }
-    .fb-head .mark { font-family: 'Inter Tight', 'Inter', sans-serif; font-size: 20px; margin-bottom: 18px; }
-    .fb-head .mark span { color: #8fa8b8; }
-    .fb-head .rule { width: 40px; height: 1px; background: #8fa8b8; margin: 0 auto 22px; }
-    .fb-head h1 { font-family: 'Inter Tight', 'Inter', sans-serif; font-weight: 500; font-size: 40px; line-height: 1.2; margin-bottom: 12px; }
-    .fb-head .eyebrow { color: #8fa8b8; font-size: 11px; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 20px; }
-    .fb-head p { color: rgba(26,35,50,.55); font-size: 15px; font-weight: 300; line-height: 1.8; max-width: 520px; margin: 0 auto; }
-
-    .section-label { color: #8fa8b8; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; margin: 44px 0 22px; padding-bottom: 10px; border-bottom: 1px solid #e0d9ce; }
-
-    .why { background: #efe9df; border-radius: 14px; padding: 36px 34px; margin-bottom: 48px; }
-    .why h2 { font-family: 'Inter Tight', 'Inter', sans-serif; font-weight: 500; font-size: 26px; margin-bottom: 10px; }
-    .why > p { color: rgba(26,35,50,.6); font-size: 15px; font-weight: 300; line-height: 1.7; margin-bottom: 26px; }
-    .why-benefits { display: flex; gap: 22px; flex-wrap: wrap; margin-bottom: 26px; }
-    .why-benefits > div { flex: 1; min-width: 160px; }
-    .why-benefits i { font-size: 24px; color: #8fa8b8; }
-    .why-benefits .b-t { font-weight: 500; font-size: 15px; margin: 8px 0 4px; }
-    .why-benefits .b-d { color: rgba(26,35,50,.55); font-size: 13.5px; font-weight: 300; line-height: 1.6; }
-    .price-box { text-align: center; padding: 22px 0 24px; margin: 8px 0 28px; border-top: 1px solid #e0d9ce; border-bottom: 1px solid #e0d9ce; }
-    .price-box .pb-kicker { color: #8fa8b8; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 16px; }
-    .price-box .pb-row { display: flex; justify-content: center; align-items: stretch; gap: 32px; }
-    .price-box .pb-div { width: 1px; background: #e0d9ce; }
-    .price-box .pb-label { font-size: 12.5px; color: #4a5568; margin-bottom: 6px; }
-    .price-box .pb-price { font-family: 'Inter', sans-serif; font-weight: 300; font-size: 26px; line-height: 1; letter-spacing: -.6px; color: #1a2332; white-space: nowrap; }
-    .price-box .pb-note { font-size: 11.5px; color: rgba(26,35,50,.45); font-weight: 300; margin-top: 6px; }
-    .price-box .pb-foot { font-size: 12.5px; color: rgba(26,35,50,.55); font-weight: 300; line-height: 1.6; margin: 16px auto 0; max-width: 420px; }
-    .why-included { display: grid; grid-template-columns: 1fr; gap: 34px; align-items: center; }
-    .why-included.has-img { grid-template-columns: 200px 1fr; }
-    .why-included .inc-imgs { display: grid; gap: 12px; align-items: center; }
-    .why-included .inc-img { width: 100%; height: auto; display: block; border-radius: 10px; }
-    .why-included .inc-kicker { font-size: 12px; color: #8fa8b8; font-weight: 500; margin-bottom: 4px; }
-    .why-included h3 { font-family: 'Inter', sans-serif; font-weight: 600; font-size: 28px; letter-spacing: -.8px; margin-bottom: 12px; }
-    .why-included ul { list-style: none; }
-    .why-included li { font-size: 15px; padding: 7px 0; color: #3a4454; border-bottom: 1px solid rgba(26,35,50,.07); }
-    .why-included li:last-child { border-bottom: 0; }
-    .why-included .inc-price { margin-top: 16px; font-size: 12.5px; color: rgba(26,35,50,.5); }
-    .why-included .inc-price a { color: #1a2332; text-decoration: none; border-bottom: 1px solid rgba(26,35,50,.2); }
-    @media (max-width: 560px) { .why-included, .why-included.has-img { grid-template-columns: 1fr; gap: 22px; } .why-included .inc-imgs { grid-template-columns: 1fr 1fr; } .why-included .inc-img:only-child { grid-column: 1 / -1; max-width: 240px; margin: 0 auto; } .price-box .pb-row { gap: 22px; } .price-box .pb-price { font-size: 24px; } }
-    .why-story { margin-top: 22px; font-family: 'Inter Tight', 'Inter', sans-serif; font-style: italic; font-size: 16px; color: #1a2332; line-height: 1.7; }
-    .why-sign { margin-top: 8px; font-size: 13px; color: rgba(26,35,50,.55); }
-
-    .hero-price { margin: 24px 0 6px; font-size: 15px; color: rgba(26,35,50,.6); }
-    .hero-price b { font-family: 'Inter', sans-serif; font-weight: 500; font-size: 22px; color: #1a2332; letter-spacing: -.4px; }
-    .hero-cta { display: inline-block; margin-top: 16px; background: #1a2332; color: #e8dfd0; text-decoration: none; padding: 15px 30px; font-size: 13px; font-weight: 500; letter-spacing: .8px; text-transform: uppercase; border-radius: 6px; transition: opacity .15s; }
-    .hero-cta:hover { opacity: .85; }
-    .hero-note { margin-top: 12px; font-size: 13px; color: rgba(26,35,50,.5); font-weight: 300; }
-
-    .sample { margin-bottom: 48px; text-align: center; }
-    .sample h2, .steps h2 { font-family: 'Inter Tight', 'Inter', sans-serif; font-weight: 500; font-size: 26px; margin-bottom: 8px; }
-    .sample > p { color: rgba(26,35,50,.6); font-size: 15px; font-weight: 300; line-height: 1.7; margin-bottom: 22px; }
-    .sample-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
-    .sample-imgs img { width: 100%; height: auto; display: block; border-radius: 6px; box-shadow: 0 6px 20px rgba(26,35,50,.1); }
-    .sample a { color: #1a2332; font-size: 14px; font-weight: 500; text-decoration: none; border-bottom: 1px solid rgba(26,35,50,.3); }
-    .sample .sample-note { margin-top: 12px; font-size: 12.5px; color: rgba(26,35,50,.45); font-weight: 300; }
-
-    .steps { margin-bottom: 48px; }
-    .steps ol { list-style: none; margin-top: 18px; }
-    .steps li { display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid #e0d9ce; font-size: 15px; line-height: 1.55; color: #3a4454; }
-    .steps li:last-child { border-bottom: 0; }
-    .steps .s-n { font-family: 'Inter Tight', 'Inter', sans-serif; font-size: 20px; color: #8fa8b8; width: 18px; flex-shrink: 0; line-height: 1.2; }
-
-    .form-head { margin-bottom: 8px; scroll-margin-top: 90px; }
-    .form-head h2 { font-family: 'Inter Tight', 'Inter', sans-serif; font-weight: 500; font-size: 28px; margin-bottom: 8px; }
-    .form-head p { color: rgba(26,35,50,.6); font-size: 15px; font-weight: 300; line-height: 1.7; }
-    .code-toggle { margin-bottom: 26px; font-size: 14px; color: rgba(26,35,50,.6); }
-    .code-toggle summary { cursor: pointer; margin-bottom: 10px; }
-    .skip-btn { display: block; width: 100%; margin-top: 12px; background: none; border: none; color: rgba(26,35,50,.55); font-family: 'Inter', sans-serif; font-size: 14px; cursor: pointer; text-decoration: underline; padding: 6px; }
-    .req-status { margin-top: 10px; font-size: 13px; color: #e8dfd0; }
-    .copy-btn { margin-left: 8px; background: transparent; border: 1px solid rgba(255,255,255,.25); color: #f5f2ec; font-size: 12px; padding: 5px 10px; border-radius: 6px; cursor: pointer; font-family: 'Inter', sans-serif; }
-
-    .q { margin-bottom: 26px; }
-    .q > label.q-title { display: block; font-weight: 500; font-size: 16px; margin-bottom: 4px; }
-    .q .hint { color: rgba(26,35,50,.45); font-size: 13px; font-weight: 300; margin-bottom: 10px; }
-    .req { color: #b06a4f; }
-
-    input[type="text"], input[type="email"], input[type="number"], textarea {
-      width: 100%; padding: 11px 14px; border: 1.5px solid #e0d9ce; border-radius: 6px;
-      font-family: 'Inter', sans-serif; font-size: 16px; color: #1a2332; background: #fdfcfa; outline: none;
-      transition: border-color .15s;
-    }
-    input:focus, textarea:focus { border-color: #1a2332; }
-    textarea { resize: vertical; min-height: 74px; }
-    .row { display: flex; gap: 14px; flex-wrap: wrap; }
-    .row > div { flex: 1; min-width: 140px; }
-    .col-label { font-size: 13px; color: rgba(26,35,50,.6); margin-bottom: 6px; display: block; }
-
-    .opts { display: flex; flex-wrap: wrap; gap: 10px; }
-    .opt { position: relative; }
-    .opt input { position: absolute; opacity: 0; pointer-events: none; }
-    .opt label { display: inline-block; padding: 9px 16px; border: 1.5px solid #e0d9ce; border-radius: 999px; font-size: 14px; cursor: pointer; transition: all .15s; background: #fdfcfa; color: #4a5568; }
-    .opt input:checked + label { background: #1a2332; border-color: #1a2332; color: #f5f2ec; }
-
-    .disclaimer { background: #efe9df; border-radius: 10px; padding: 20px 22px; font-size: 12.5px; line-height: 1.7; color: rgba(26,35,50,.6); font-weight: 300; margin: 40px 0 24px; }
-    .disclaimer strong { color: #1a2332; font-weight: 500; }
-    .consent { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 28px; font-size: 14px; line-height: 1.6; }
-    .consent input { margin-top: 3px; width: 18px; height: 18px; flex-shrink: 0; accent-color: #1a2332; }
-    .consent a { color: #8fa8b8; }
-
-    .submit-btn { width: 100%; background: #1a2332; color: #e8dfd0; border: none; padding: 16px; font-size: 14px; font-family: 'Inter', sans-serif; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; border-radius: 6px; cursor: pointer; transition: opacity .15s; }
-    .submit-btn:hover { opacity: .85; }
-    .submit-btn:disabled { opacity: .5; cursor: not-allowed; }
-    .form-err { color: #b06a4f; font-size: 14px; margin-top: 14px; text-align: center; display: none; line-height: 1.6; }
-    .form-err a.mail-fallback { display: inline-block; margin-top: 12px; background: #1a2332; color: #f5f2ec; text-decoration: none; padding: 11px 20px; border-radius: 6px; font-size: 13.5px; font-weight: 500; }
-    .field-err { border-color: #b06a4f !important; box-shadow: 0 0 0 3px rgba(176,106,79,.15); }
-
-    .thanks { text-align: center; padding: 60px 20px; display: none; }
-    .thanks i { font-size: 56px; color: #8fa8b8; }
-    .thanks h2 { font-family: 'Inter Tight', 'Inter', sans-serif; font-weight: 500; font-size: 30px; margin: 18px 0 12px; }
-    .thanks p { color: rgba(26,35,50,.6); font-weight: 300; line-height: 1.8; max-width: 440px; margin: 0 auto; }
-
-    .foot { text-align: center; padding: 30px; color: rgba(26,35,50,.3); font-size: 12px; letter-spacing: 1px; }
-    .foot button { background: none; border: none; color: rgba(26,35,50,.25); font-size: 11px; cursor: pointer; font-family: 'Inter', sans-serif; }
-
-    /* Admin */
-    .admin-panel { display: none; background: #1a2332; color: #f5f2ec; border-radius: 12px; padding: 24px; margin-bottom: 40px; }
-    .admin-panel h3 { font-family: 'Inter Tight', 'Inter', sans-serif; font-weight: 500; font-size: 22px; margin-bottom: 4px; }
-    .admin-panel .sub { color: #8fa8b8; font-size: 13px; margin-bottom: 18px; }
-    .refresh-btn { background: transparent; border: 1px solid rgba(255,255,255,.25); color: #f5f2ec; font-size: 12px; padding: 7px 14px; border-radius: 6px; cursor: pointer; font-family: 'Inter', sans-serif; transition: all .15s; }
-    .refresh-btn:hover { border-color: #8fa8b8; color: #8fa8b8; }
-    .draft-note { font-size: 13px; color: rgba(26,35,50,.5); font-weight: 300; margin: -6px 0 22px; }
-    .draft-note button { background: none; border: none; color: #8fa8b8; font-family: 'Inter', sans-serif; font-size: 13px; cursor: pointer; padding: 0; text-decoration: underline; }
-    .req-item { background: rgba(255,255,255,.06); border-radius: 8px; padding: 16px 18px; margin-bottom: 12px; }
-    .req-item .rh { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; flex-wrap: wrap; gap: 6px; }
-    .req-item .rname { font-weight: 500; font-size: 16px; }
-    .req-item .rdate { color: #8fa8b8; font-size: 12px; }
-    .req-item .rmail { color: #8fa8b8; font-size: 13px; margin-bottom: 10px; }
-    .req-item details { font-size: 13.5px; line-height: 1.7; }
-    .req-item summary { cursor: pointer; color: #e8dfd0; font-size: 13px; }
-    .req-item .kv { margin-top: 10px; white-space: pre-line; }
-    .req-item .kv b { color: #8fa8b8; font-weight: 500; }
-    .del-btn { margin-top: 12px; background: transparent; border: 1px solid rgba(255,255,255,.25); color: #d99; font-size: 12px; padding: 6px 14px; border-radius: 6px; cursor: pointer; font-family: 'Inter', sans-serif; transition: all .15s; }
-    .del-btn:hover { background: #b06a4f; border-color: #b06a4f; color: #fff; }
-    .del-btn:disabled { opacity: .5; cursor: not-allowed; }
-
-    .overlay { display: none; position: fixed; inset: 0; background: rgba(26,35,50,.55); z-index: 100; align-items: center; justify-content: center; padding: 20px; }
-    .overlay.open { display: flex; }
-    .modal { background: #fff; border-radius: 10px; width: 100%; max-width: 400px; overflow: hidden; }
-    .modal-hdr { display: flex; justify-content: space-between; align-items: center; padding: 20px 22px; border-bottom: 1px solid #eee; }
-    .modal-hdr h2 { font-family: 'Inter Tight', 'Inter', sans-serif; font-weight: 500; font-size: 22px; }
-    .modal-close { background: none; border: none; font-size: 20px; cursor: pointer; color: #1a2332; }
-    .modal-body { padding: 22px; }
-    .modal-body label { display: block; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: #8fa8b8; margin-bottom: 8px; }
-    .modal-body input { width: 100%; padding: 11px 14px; border: 1.5px solid #e0d9ce; border-radius: 6px; font-size: 14px; outline: none; }
-    .modal-body .err { color: #b06a4f; font-size: 13px; margin-top: 8px; display: none; }
-    .btn-primary-full { width: 100%; background: #1a2332; color: #e8dfd0; border: none; padding: 13px; font-size: 13px; font-weight: 500; letter-spacing: .5px; border-radius: 6px; cursor: pointer; margin-top: 16px; }
-
-    @media (max-width: 900px) { .nav-links, .nav-tag { display: none !important; } .hamburger { display: block !important; } nav { padding: 16px 20px; } nav::after { left: 20px; right: 20px; } .fb-head h1 { font-size: 32px; } }
-  </style>
-  <script src="/consent.js" defer></script>
-  <script src="/social.js" defer></script>
-  <script src="/nav.js" defer></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Inter+Tight:wght@500;600;700;800&family=Anton&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/site.css">
-  <script>document.documentElement.classList.add('js');</script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -207,722 +26,400 @@
     ]
   }
   </script>
-  <style>
-    /* ── Neues Design: Ernährungsplan ── */
-    .wrap { max-width: 1080px; padding: 40px 32px 100px; }
-    .fb-head { text-align: left; margin-bottom: 64px; }
-    .fb-head .kicker { margin-bottom: 18px; }
-    .fb-head h1 { font: 700 clamp(40px, 6vw, 80px)/1.02 var(--head); letter-spacing: -.04em; max-width: 900px; margin-bottom: 20px; }
-    .fb-head p { margin: 0; font-size: 18px; color: var(--ink-soft); font-weight: 400; max-width: 560px; }
-    .hero-price { margin: 32px 0 0; color: var(--ink-soft); }
-    .hero-price b { font: 400 44px/1 'Anton', sans-serif; letter-spacing: 0; margin-right: 8px; }
-    .hero-cta { margin-top: 24px; text-transform: none; letter-spacing: 0; font-size: 15px; padding: 16px 28px; border-radius: 999px; color: #fff; }
-    .hero-cta:hover { opacity: 1; }
-    .sample, .steps, .why { background: #fff; border-radius: var(--radius); padding: 48px; margin-bottom: 20px; }
-    .sample { text-align: left; }
-    .sample h2, .steps h2, .why h2, .form-head h2 { font: 700 clamp(28px, 3.4vw, 44px)/1.08 var(--head); letter-spacing: -.035em; margin-bottom: 10px; }
-    .sample > p, .why > p { color: var(--ink-soft); font-weight: 400; font-size: 16px; }
-    .sample-imgs { gap: 16px; margin: 28px 0 22px; }
-    .sample-imgs img { border-radius: 20px; box-shadow: 0 20px 50px -20px rgba(26,35,50,.35); }
-    .sample-shot { position: relative; border-radius: 20px; overflow: hidden; box-shadow: 0 20px 50px -20px rgba(26,35,50,.35); }
-    .sample-shot img { border-radius: 0; box-shadow: none; }
-    .sample-shot::after {
-      content: ''; position: absolute; inset: 0;
-      -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
-      background: linear-gradient(180deg, rgba(245,242,236,0) 30%, rgba(245,242,236,.35) 100%);
-      -webkit-mask-image: linear-gradient(180deg, transparent 28%, #000 48%);
-              mask-image: linear-gradient(180deg, transparent 28%, #000 48%);
-      pointer-events: none;
-    }
-    .sample a { display: inline-flex; padding: 12px 20px; border-radius: 999px; background: var(--bg); border: none; }
-    .steps { background: var(--ink); color: #fff; }
-    .steps ol { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 28px; }
-    .steps li { flex-direction: column; gap: 18px; padding: 26px; border: 1px solid rgba(255,255,255,.12); border-radius: 22px; color: rgba(255,255,255,.8); }
-    .steps li:last-child { border-bottom: 1px solid rgba(255,255,255,.12); }
-    .steps .s-n { font: 400 54px/.9 'Anton', sans-serif; color: var(--accent); width: auto; }
-    .why { background: #fff; }
-    .why-benefits > div { background: var(--bg); border-radius: 20px; padding: 22px; }
-    .why-benefits i { color: var(--ink); }
-    .why-included.has-img { grid-template-columns: 260px 1fr; }
-    .why-included .inc-img { border-radius: 18px; }
-    .why-included h3 { font: 700 34px var(--head); letter-spacing: -.035em; }
-    .why-included .inc-kicker { color: var(--ink-soft); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; font-size: 12px; }
-    .why-story { font-style: normal; font-size: 18px; font-weight: 500; }
-    #hqf-reviews, #hqf-partners { margin-top: 64px; }
-    body #hqf-reviews .hqf-rev-card { border-radius: 24px; box-shadow: none; border: 1px solid var(--line); }
-    body #hqf-partners .hqf-p-card { border-radius: 20px; box-shadow: none; border: 1px solid var(--line); }
-    #fb-form, #thanks { max-width: 760px; margin: 0 auto; background: #fff; border-radius: var(--radius); padding: 48px; }
-    .form-head { scroll-margin-top: 110px; }
-    .form-head p { color: var(--ink-soft); font-weight: 400; }
-    input[type="text"], input[type="email"], input[type="number"], textarea { border: 1px solid transparent; background: var(--bg); border-radius: 14px; padding: 14px 16px; }
-    input:focus, textarea:focus { border-color: var(--ink); }
-    .opt label { border: 1px solid var(--line); background: var(--bg); color: var(--ink); padding: 10px 18px; }
-    .price-box { background: var(--bg); border: none; border-radius: 22px; padding: 28px 20px; }
-    .price-box .pb-price { font: 400 34px/1 'Anton', sans-serif; letter-spacing: 0; }
-    .disclaimer { background: var(--bg); border-radius: 18px; }
-    .submit-btn { border-radius: 999px; text-transform: none; letter-spacing: 0; font-size: 16px; font-weight: 600; padding: 18px; color: #fff; }
-    .admin-panel { border-radius: var(--radius); }
-    @media (max-width: 900px) {
-      .steps ol { grid-template-columns: 1fr 1fr; }
-      .why-included.has-img { grid-template-columns: 1fr; }
-      .why-included .inc-imgs { grid-template-columns: 1fr 1fr; max-width: 520px; }
-    }
-    @media (max-width: 640px) {
-      .wrap { padding: 8px 16px 60px; }
-      .sample, .steps, .why, #fb-form, #thanks { padding: 28px 22px; }
-      .steps ol { grid-template-columns: 1fr; }
-      .hero-price b { font-size: 36px; }
-    }
-    .faq { background: #fff; border-radius: var(--radius); padding: 48px; margin: 0 0 48px; }
-    .faq h2 { font: 700 clamp(28px, 3.4vw, 44px)/1.08 var(--head); letter-spacing: -.035em; margin-bottom: 10px; }
-    .faq details { border-bottom: 1px solid var(--line); padding: 20px 0; }
-    .faq details:first-of-type { margin-top: 18px; }
-    .faq summary { cursor: pointer; font: 600 18px/1.35 var(--head); letter-spacing: -.02em; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
-    .faq summary::-webkit-details-marker { display: none; }
-    .faq summary::after { content: '+'; font-weight: 400; color: var(--ink-soft); flex-shrink: 0; }
-    .faq details[open] summary::after { content: '–'; }
-    .faq summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
-    .faq details p { margin-top: 10px; color: var(--ink-soft); font-size: 15.5px; line-height: 1.7; max-width: 680px; }
-    @media (max-width: 640px) { .faq { padding: 28px 22px; } }
-  </style>
+  <meta name="theme-color" content="#f5f2ec">
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://tanfmnfniphqqjnecbbm.supabase.co" crossorigin>
+  <link rel="stylesheet" href="/fonts/schriften.css">
+  <link rel="stylesheet" href="/site.css?v=4">
 </head>
 <body>
-
-<nav>
-  <a href="index.html" class="logo">HighQualityFoods</a>
-  <div class="nav-links">
-    <a href="index.html">Home</a>
-    <a href="rezepte.html">Rezepte</a>
-    <a href="blog.html">Blog</a>
-    <a href="about.html">About</a>
-    <a href="ernaehrungsplan.html" class="active">Ernährungsplan</a>
-  </div>
-  <div class="nav-end">
-    <div class="nav-right" id="nav-right"><span class="nav-tag"></span></div>
-    <a href="ernaehrungsplan.html" class="btn btn-accent nav-cta">Plan anfragen</a>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<nav class="nav" aria-label="Hauptmenü">
+  <div class="wrap nav-innen">
+    <a class="logo" href="/">High<span>Quality</span>Foods</a>
+    <div class="nav-links"><a href="/">Home</a><a href="/rezepte.html">Rezepte</a><a href="/blog.html">Blog</a><a href="/about.html">About</a><a href="/ernaehrungsplan.html" aria-current="page">Ernährungsplan</a></div>
+    <a class="btn btn-plan" href="/ernaehrungsplan.html#anfrage">Plan anfragen</a>
   </div>
 </nav>
 
-<div class="wrap">
+<main id="inhalt">
+<section class="plan-kopf">
+  <div class="wrap">
+    <div class="plan-oben">
+      <h1>Dein Ernährungsplan für 4 Wochen.</h1>
+      <p class="lead">30 Gerichte, die zu deinem Alltag passen. Gedruckt in einer Mappe per Post und als PDF per E‑Mail.</p>
+      <div class="plan-preis">
+        <b class="zahl">64,99 €</b>
+        <p>einmalig, kein Abo<br>Studierende 49,99 €</p>
+      </div>
+    </div>
 
-  <!-- Admin: Anfragen (nur nach Login über /admin.html) -->
-  <template data-admin>
+    <div id="anfrage">
+      <form id="bogen" class="bogen" novalidate>
+        <div class="bogen-kopf"><span id="stand" aria-live="polite">Frage 1 von 3</span><span class="balken" aria-hidden="true"><i></i></span></div>
+
+        <fieldset data-schritt="1">
+          <legend class="frage" tabindex="-1">Was ist dein Ziel?</legend>
+          <p class="hilfe">Tipp alles an, was passt.</p>
+          <div class="antworten">
+            <div class="antwort"><input type="checkbox" name="ziele" id="z1" value="Einfach gesünder essen"><label for="z1">Einfach gesünder essen</label></div>
+            <div class="antwort"><input type="checkbox" name="ziele" id="z2" value="Mehr Energie im Alltag"><label for="z2">Mehr Energie im Alltag</label></div>
+            <div class="antwort"><input type="checkbox" name="ziele" id="z3" value="Muskeln aufbauen"><label for="z3">Muskeln aufbauen</label></div>
+            <div class="antwort"><input type="checkbox" name="ziele" id="z4" value="Abnehmen"><label for="z4">Abnehmen</label></div>
+          </div>
+          <div class="feld"><label for="ziel-text">Oder in deinen Worten</label><textarea id="ziel-text" name="ziel_text" rows="1" aria-describedby="f-ziel"></textarea></div>
+          <p class="fehler" id="f-ziel" data-feld="ziel_text" role="alert" hidden></p>
+          <div class="weiter"><button type="button" class="btn btn-plan btn-gross" data-weiter>Weiter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+          <p class="fussnote">Unverbindlich. Du zahlst erst, wenn du mein Angebot annimmst.</p>
+        </fieldset>
+
+        <fieldset data-schritt="2" hidden>
+          <legend class="frage" tabindex="-1">Studierst du?</legend>
+          <p class="hilfe">Dann zahlst du weniger. Den Nachweis schickst du mir später einfach per E‑Mail.</p>
+          <div class="antworten">
+            <div class="antwort"><input type="radio" name="student" id="s1" value="Ja"><label for="s1">Ja <small>49,99 €</small></label></div>
+            <div class="antwort"><input type="radio" name="student" id="s2" value="Nein"><label for="s2">Nein <small>64,99 €</small></label></div>
+          </div>
+          <p class="fehler" id="f-student" data-feld="student" role="alert" hidden></p>
+          <div class="weiter"><button type="button" class="zurueck" data-zurueck>Zurück</button><button type="button" class="btn btn-plan btn-gross" data-weiter>Weiter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        </fieldset>
+
+        <fieldset data-schritt="3" hidden>
+          <legend class="frage" tabindex="-1">Wohin darf ich dir mein Angebot schicken?</legend>
+          <div class="feld"><label for="name">Name</label><input type="text" id="name" name="name_" autocomplete="name" aria-describedby="f-name"><p class="fehler" id="f-name" data-feld="name_" role="alert" hidden></p></div>
+          <div class="feld"><label for="email">E‑Mail</label><input type="email" id="email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" aria-describedby="f-email"><p class="fehler" id="f-email" data-feld="email" role="alert" hidden></p></div>
+          <details><summary>Ich habe einen Aktionscode</summary><div class="feld" style="margin-top:8px"><label for="code">Code von deinem Studio, Trainer oder Partner</label><input type="text" id="code" name="empfehlung" autocomplete="off"></div></details>
+          <label class="zustimmung"><input type="checkbox" name="consent" aria-describedby="f-ok"><span>Ich willige ein, dass meine Angaben – einschließlich gesundheitsbezogener Angaben wie Allergien und Unverträglichkeiten – verarbeitet werden, um mich zu kontaktieren und meinen persönlichen Plan zu erstellen. Diese Einwilligung kann ich jederzeit per E‑Mail widerrufen. Mehr in der <a href="/impressum.html#datenschutz">Datenschutzerklärung</a>. Das Absenden ist unverbindlich; es gelten die <a href="/agb.html">AGB</a>.</span></label>
+          <p class="fehler" id="f-ok" data-feld="consent" role="alert" hidden></p>
+          <div class="weiter"><button type="button" class="zurueck" data-zurueck>Zurück</button><button type="submit" class="btn btn-plan btn-gross">Unverbindlich anfragen</button></div>
+          <p class="fussnote">Du zahlst erst, wenn du mein Angebot annimmst.</p>
+        </fieldset>
+      </form>
+
+      <div class="bogen fertig" id="fertig" hidden>
+        <h2 class="frage" tabindex="-1">Danke, deine Anfrage ist da.</h2>
+        <p class="hilfe">Ich schreibe dir an <b id="an-mail"></b>. Schau zur Sicherheit auch in deinen Spam-Ordner.</p>
+        <ol>
+          <li><b class="zahl">1</b><span>Du bekommst mein Angebot per E‑Mail.</span></li>
+          <li><b class="zahl">2</b><span>Passt es, zahlst du per Überweisung oder Bitcoin (Lightning).</span></li>
+          <li><b class="zahl">3</b><span>In der Regel drei Werktage später hast du deinen Plan.</span></li>
+        </ol>
+        <a class="btn btn-plan btn-gross" id="details-link" href="/ernaehrungsplan.html">Jetzt vom Alltag erzählen</a>
+        <p class="fussnote">Dauert etwa 5 Minuten. Geht auch später, den Link schicke ich dir mit dem Angebot.</p>
+      </div>
+    </div>
+
+    <div class="plan-unten">
+      <ul class="haken">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><span>Jedes Gericht in 5 bis 30 Minuten gekocht</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><span>Einkaufslisten, Nährwerte und ein Logbuch für 4 Wochen</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><span>Einmal pro Woche ein Check-up mit mir</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><span>Einmal kostenlos anpassbar</span></li>
+      </ul>
+      <p class="mini-note" data-braucht-stimmen hidden><span class="sterne" aria-hidden="true"></span><a href="#stimmen"><span data-schnitt>5,0</span> aus <span data-anzahl>11</span> Bewertungen</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="muster">
+  <div class="wrap">
+    <div class="kopf">
+      <h2>So sieht dein Plan aus.</h2>
+      <p class="lead">Ein Booklet mit 10 bis 15 Seiten. Hier siehst du ein Beispiel für „Lena“, eine ausgedachte Person.</p>
+    </div>
+    <div class="seiten" tabindex="0" role="group" aria-label="Beispielseiten">
+      <figure><img src="/img/hqf-beispielplan-a.jpg" alt="Beispielseite mit Tagesablauf, Vorlieben und Stolpersteinen" width="496" height="701" loading="lazy"><figcaption><b>Dein Alltag</b>Was du magst, was nicht auf den Teller kommt und wie viel Zeit du hast.</figcaption></figure>
+      <figure><img src="/img/hqf-beispielplan-fruehstueck.jpg" alt="Beispielseite mit drei Frühstücksrezepten samt Zutaten, Zubereitung und Nährwerten" width="1012" height="1432" loading="lazy"><figcaption><b>Deine Gerichte</b>Zutaten, Zubereitung, Minuten, Kalorien und Eiweiß auf einen Blick.</figcaption></figure>
+      <figure><img src="/img/hqf-logbuch-kuehlschrank.jpg" alt="Logbuch für vier Wochen, mit einem Magneten am Kühlschrank befestigt" width="840" height="991" loading="lazy"><figcaption><b>Dein Logbuch</b>Hängt am Kühlschrank und zeigt dir nach 4 Wochen, was sich verändert hat.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="passt">
+  <div class="wrap">
+    <h2>Passt der Plan zu dir?</h2>
+    <div class="passt-raster">
+      <div>
+        <h3>Ja, wenn du</h3>
+        <ul>
+          <li>nach Arbeit, Uni oder Training nicht mehr überlegen willst, was es gibt.</li>
+          <li>selbst kochst, aber höchstens 30 Minuten dafür hast.</li>
+          <li>keine App willst, in die du jeden Bissen einträgst.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Nein, wenn du</h3>
+        <ul>
+          <li>krank oder schwanger bist oder eine Essstörung hast. Sprich dann bitte zuerst mit deiner Ärztin oder deinem Arzt.</li>
+          <li>eine medizinische Ernährungsberatung suchst. Das ist mein Plan nicht.</li>
+          <li>einen Zuschuss von der Krankenkasse brauchst. Den gibt es nur für zertifizierte Kurse.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="aufwand">
+  <div class="wrap">
+    <div class="kopf"><h2>So geht es nach deiner Anfrage weiter.</h2></div>
+    <ol class="zeiten drei">
+      <li><span class="zahl">Angebot</span><h3>Ich melde mich per E‑Mail</h3><p>Persönlich, mit Preis und Zahlungsinfos. Sagt es dir nicht zu, musst du nichts tun.</p></li>
+      <li><span class="zahl">5 Minuten</span><h3>Du zahlst und erzählst</h3><p>Per Überweisung oder Bitcoin <span class="nb">(Lightning)<button type="button" class="ln-i" popovertarget="ln-info" aria-label="Was ist Bitcoin Lightning?">i</button></span>. Dann beantwortest du mir ein paar Fragen zu Geschmack, Allergien und Kochzeit.</p></li>
+      <li><span class="zahl">3 Werktage</span><h3>Dein Plan ist da</h3><p>So lange dauert es in der Regel nach deiner Zahlung. Die PDF kommt per E‑Mail, die Mappe geht zeitgleich in die Post.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="beweis">
+  <div class="wrap">
+    <h2>Ralf hat nach 4 Wochen weitergemacht.</h2>
+    <div id="hqf-story"></div>
+    <div id="stimmen" data-braucht-stimmen hidden>
+      <h2 class="abstand">Was andere sagen</h2>
+      <div class="alle-stimmen" data-stimmen="alle"></div>
+      <button type="button" class="btn btn-navy" id="mehr-stimmen"><span>Alle <span data-anzahl>11</span> Bewertungen zeigen</span></button>
+      <p class="klein leise">Das sind persönliche Erfahrungen. Ergebnisse variieren je nach Ausgangslage, Training und Umsetzung.</p>
+    </div>
+  </div>
+</section>
+
+<div class="partner wrap"><div id="hqf-partners"></div></div>
+
+<section class="fragen">
+  <div class="wrap">
+    <h2>Häufige Fragen</h2>
+    <div class="liste">
+      <details><summary>Wie schnell bekomme ich meinen Plan?</summary><p>In der Regel innerhalb von 3 Werktagen nach Zahlungseingang als PDF per E‑Mail, die Mappe geht zeitgleich per Post raus.</p></details>
+      <details><summary>Was, wenn mir etwas nicht passt?</summary><p>Dann sagst du mir Bescheid und ich passe deinen Plan einmal kostenlos an.</p></details>
+      <details><summary>Brauche ich eine App?</summary><p>Nein. Du bekommst den Plan gedruckt in einer Mappe und als PDF. Abhaken kannst du im 4-Wochen-Logbuch, ganz ohne Kalorien-Tracking-App.</p></details>
+      <details><summary>Kann ich den Plan überall in Deutschland bekommen?</summary><p>Ja, egal wo du wohnst. Der Plan kommt als PDF per E‑Mail, die gedruckte Mappe verschicke ich kostenlos innerhalb Deutschlands.</p></details>
+      <details><summary>Ist das eine medizinische Ernährungsberatung?</summary><p>Nein. Der Plan ist für gesunde Erwachsene gedacht, die alltagstauglicher und bewusster essen wollen. Bei Erkrankungen, Essstörungen oder in der Schwangerschaft sprich bitte zuerst mit deiner Ärztin oder deinem Arzt.</p></details>
+      <details><summary>Zahlt die Krankenkasse den Ernährungsplan?</summary><p>Nein. Krankenkassen bezuschussen zertifizierte Präventionskurse. Mein Angebot ist kein Kurs, sondern ein persönlicher 4-Wochen-Plan für einmalig 64,99 € (Studierende 49,99 €), ohne App, ohne Abo und ohne lange Laufzeit.</p></details>
+    </div>
+    <p class="hinweis"><b>Wichtiger Hinweis.</b> Die Vorschläge dienen der allgemeinen Information rund um Genuss und Alltagsgestaltung. Sie sind keine medizinische oder diätetische Beratung und ersetzen keine Diagnose oder Behandlung durch Ärztinnen, Ärzte oder zugelassene Ernährungsfachkräfte. Bei Erkrankungen, in Schwangerschaft und Stillzeit, bei Medikamenteneinnahme oder einem auffälligen Verhältnis zum Essen wende dich bitte an eine Fachperson. Angaben zu Alter, Größe und Gewicht sind freiwillig; teile hier keine Diagnosen oder Befunde mit. Deine Daten werden nur für deinen Vorschlag genutzt, nicht weitergegeben und auf Wunsch gelöscht.</p>
+  </div>
+</section>
+
+<section class="ende dunkel">
+  <div class="wrap">
+    <div class="haupt">
+      <h2>Drei Fragen. Eine Minute.</h2>
+      <p class="lead leise">Den Rest klären wir per E‑Mail.</p>
+      <div class="los">
+        <a class="btn btn-plan btn-gross" href="#anfrage">Plan anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <p><b class="zahl">64,99 €</b><br>einmalig, kein&nbsp;Abo</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="details" hidden>
+  <div class="wrap schmal" id="details-teil">
+    <h1>Erzähl mir von deinem Alltag.</h1>
+    <p class="lead" style="margin-top:18px">Damit dein Plan wirklich zu dir passt, brauche ich ein Gefühl für deinen Alltag und deinen Geschmack. Nimm dir fünf Minuten Zeit, es gibt keine falschen Antworten.</p>
+    <p class="hinweis" id="zwischenstand">Deine Antworten werden automatisch auf diesem Gerät zwischengespeichert.</p>
+    <form id="details-form" novalidate>
+<div class="bogen"><h2>Über dich</h2>
+  <div class="q">
+    <div class="feld"><label for="q2">Wohnort (Stadt / Region)</label><input id="q2" type="text" name="wohnort" autocomplete="address-level2" placeholder="z. B. Köln"></div>
+    <p class="hilfe">Hilft mir bei saisonalen und regional verfügbaren Zutaten.</p>
+    </div>
+  <div class="q">
+    <div class="nebeneinander">
+    <div class="feld"><label for="q4">Alter</label><input id="q4" type="text" name="alter" inputmode="numeric" placeholder="z. B. 28"></div>
+    <div class="feld"><label for="q5">Größe (cm)</label><input id="q5" type="text" name="groesse" inputmode="decimal" placeholder="z. B. 178"></div>
+    <div class="feld"><label for="q6">Gewicht (kg)</label><input id="q6" type="text" name="gewicht" inputmode="decimal" placeholder="z. B. 72,5"></div>
+    </div>
+    <p class="hilfe">Freiwillige Angabe — hilft mir bei realistischen Portionsempfehlungen. Bitte keine Diagnosen oder Befunde.</p>
+    </div>
+  <div class="q">
+    <label class="feld-titel" for="q7">Wie sieht ein normaler Tag bei dir aus?</label>
+    <p class="hilfe">Arbeitszeiten, Schule, Studium, Schichtdienst, viel unterwegs?</p>
+    <div class="feld"><textarea id="q7" name="normaler_tag"></textarea></div>
+    </div>
+  <div class="q">
+    <p class="feld-titel" id="q8">Wie oft in der Woche treibst du Sport, und welchen Sport?</p>
+    <p class="hilfe">Auch Spazieren, Radfahren zur Arbeit oder Tanzen zählt.</p>
+    <div class="antworten" role="group" aria-labelledby="q8">
+    <div class="antwort"><input type="radio" name="sport_haeufigkeit" id="sp1" value="Selten"><label for="sp1">Selten</label></div>
+    <div class="antwort"><input type="radio" name="sport_haeufigkeit" id="sp2" value="1–2×"><label for="sp2">1–2×</label></div>
+    <div class="antwort"><input type="radio" name="sport_haeufigkeit" id="sp3" value="3–4×"><label for="sp3">3–4×</label></div>
+    <div class="antwort"><input type="radio" name="sport_haeufigkeit" id="sp4" value="5×+"><label for="sp4">5×+</label></div>
+    </div>
+    <div class="feld"><input type="text" name="sport_welcher" aria-label="Welchen Sport?" placeholder="Welchen Sport?"></div>
+    </div>
+</div>
+<div class="bogen"><h2>Dein Geschmack</h2>
+  <div class="q"><label class="feld-titel" for="q9">Was ist dein Lieblingsessen?</label><p class="hilfe">Das Gericht, auf das du dich immer freust.</p><div class="feld"><input type="text" id="q9" name="lieblingsessen"></div></div>
+  <div class="q"><label class="feld-titel" for="q10">Was ist dein Lieblings-Dessert?</label><div class="feld"><input type="text" id="q10" name="lieblingsdessert"></div></div>
+  <div class="q"><label class="feld-titel" for="q11">Welche Lebensmittel würdest du gerne weglassen?</label><p class="hilfe">Dinge, von denen du dir selbst weniger wünschst.</p><div class="feld"><textarea id="q11" name="weglassen"></textarea></div></div>
+  <div class="q"><label class="feld-titel" for="q12">Welche Lebensmittel magst du überhaupt nicht?</label><p class="hilfe">Kommt mir nicht auf den Teller.</p><div class="feld"><textarea id="q12" name="mag_nicht"></textarea></div></div>
+</div>
+<div class="bogen"><h2>Dein Alltag in der Küche</h2>
+  <div class="q">
+    <p class="feld-titel" id="q13">Wie viel Zeit möchtest du täglich fürs Kochen einplanen?</p>
+    <div class="antworten" role="group" aria-labelledby="q13">
+    <div class="antwort"><input type="radio" name="kochzeit" id="kz1" value="Unter 15 Min."><label for="kz1">Unter 15 Min.</label></div>
+    <div class="antwort"><input type="radio" name="kochzeit" id="kz2" value="15–30 Min."><label for="kz2">15–30 Min.</label></div>
+    <div class="antwort"><input type="radio" name="kochzeit" id="kz3" value="30–45 Min."><label for="kz3">30–45 Min.</label></div>
+    <div class="antwort"><input type="radio" name="kochzeit" id="kz4" value="Zeit ist kein Problem"><label for="kz4">Zeit ist kein Problem</label></div>
+    </div>
+    </div>
+  <div class="q">
+    <p class="feld-titel" id="q14">Wie viele Mahlzeiten passen realistisch in deinen Tag?</p>
+    <div class="antworten" role="group" aria-labelledby="q14">
+    <div class="antwort"><input type="radio" name="mahlzeiten" id="mz1" value="2"><label for="mz1">2</label></div>
+    <div class="antwort"><input type="radio" name="mahlzeiten" id="mz2" value="3"><label for="mz2">3</label></div>
+    <div class="antwort"><input type="radio" name="mahlzeiten" id="mz3" value="4"><label for="mz3">4</label></div>
+    <div class="antwort"><input type="radio" name="mahlzeiten" id="mz4" value="5 oder mehr"><label for="mz4">5 oder mehr</label></div>
+    </div>
+    </div>
+  <div class="q">
+    <p class="feld-titel" id="q15">Frühstückst du?</p>
+    <div class="antworten" role="group" aria-labelledby="q15">
+    <div class="antwort"><input type="radio" name="fruehstueck" id="fr1" value="Immer"><label for="fr1">Immer</label></div>
+    <div class="antwort"><input type="radio" name="fruehstueck" id="fr2" value="Manchmal"><label for="fr2">Manchmal</label></div>
+    <div class="antwort"><input type="radio" name="fruehstueck" id="fr3" value="Nie"><label for="fr3">Nie</label></div>
+    </div>
+    </div>
+  <div class="q">
+    <p class="feld-titel" id="q16">Wie oft isst du auswärts oder bestellst?</p>
+    <div class="antworten" role="group" aria-labelledby="q16">
+    <div class="antwort"><input type="radio" name="auswaerts" id="aw1" value="Selten"><label for="aw1">Selten</label></div>
+    <div class="antwort"><input type="radio" name="auswaerts" id="aw2" value="1–2× pro Woche"><label for="aw2">1–2× pro Woche</label></div>
+    <div class="antwort"><input type="radio" name="auswaerts" id="aw3" value="3–4× pro Woche"><label for="aw3">3–4× pro Woche</label></div>
+    <div class="antwort"><input type="radio" name="auswaerts" id="aw4" value="Fast täglich"><label for="aw4">Fast täglich</label></div>
+    </div>
+    </div>
+  <div class="q"><label class="feld-titel" for="q17">Kochst du für dich allein oder für mehrere Personen?</label><div class="feld"><input type="text" id="q17" name="kochen_fuer"></div></div>
+  <div class="q"><label class="feld-titel" for="q18">Was kochst du schon regelmäßig und gerne?</label><p class="hilfe">Gerichte, die du im Schlaf hinbekommst.</p><div class="feld"><textarea id="q18" name="kocht_gerne"></textarea></div></div>
+</div>
+<div class="bogen"><h2>Vorlieben & Unverträglichkeiten</h2>
+  <div class="q">
+    <p class="feld-titel" id="q19">Ernährst du dich nach einem bestimmten Prinzip?</p>
+    <div class="antworten" role="group" aria-labelledby="q19">
+    <div class="antwort"><input type="checkbox" name="prinzip" id="pr1" value="Keine Vorgaben"><label for="pr1">Keine Vorgaben</label></div>
+    <div class="antwort"><input type="checkbox" name="prinzip" id="pr2" value="Vegetarisch"><label for="pr2">Vegetarisch</label></div>
+    <div class="antwort"><input type="checkbox" name="prinzip" id="pr3" value="Vegan"><label for="pr3">Vegan</label></div>
+    <div class="antwort"><input type="checkbox" name="prinzip" id="pr4" value="Pescetarisch"><label for="pr4">Pescetarisch</label></div>
+    <div class="antwort"><input type="checkbox" name="prinzip" id="pr5" value="Halal"><label for="pr5">Halal</label></div>
+    <div class="antwort"><input type="checkbox" name="prinzip" id="pr6" value="Koscher"><label for="pr6">Koscher</label></div>
+    <div class="antwort"><input type="checkbox" name="prinzip" id="pr7" value="Sonstiges"><label for="pr7">Sonstiges</label></div>
+    </div>
+    </div>
+  <div class="q"><label class="feld-titel" for="q20">Gibt es Lebensmittel, die du nicht verträgst?</label><p class="hilfe">Z. B. Laktose, Gluten, Nüsse — nur was du selbst weißt.</p><div class="feld"><textarea id="q20" name="unvertraeglichkeiten"></textarea></div></div>
+</div>
+<div class="bogen"><h2>Deine Stolpersteine</h2>
+  <div class="q">
+    <p class="feld-titel" id="q21">An welcher Stelle fällt dir gutes Essen im Alltag am schwersten?</p>
+    <p class="hilfe">Mehrfachauswahl möglich — genau hier setzt dein Plan an.</p>
+    <div class="antworten" role="group" aria-labelledby="q21">
+    <div class="antwort"><input type="checkbox" name="stolpersteine" id="st1" value="Lust auf Süßes"><label for="st1">Lust auf Süßes</label></div>
+    <div class="antwort"><input type="checkbox" name="stolpersteine" id="st2" value="Snacken zwischendurch"><label for="st2">Snacken zwischendurch</label></div>
+    <div class="antwort"><input type="checkbox" name="stolpersteine" id="st3" value="Die Abendstunden"><label for="st3">Die Abendstunden</label></div>
+    <div class="antwort"><input type="checkbox" name="stolpersteine" id="st4" value="Essen bei Stress"><label for="st4">Essen bei Stress</label></div>
+    <div class="antwort"><input type="checkbox" name="stolpersteine" id="st5" value="Portionsgrößen"><label for="st5">Portionsgrößen</label></div>
+    <div class="antwort"><input type="checkbox" name="stolpersteine" id="st6" value="Vorausplanen"><label for="st6">Vorausplanen</label></div>
+    <div class="antwort"><input type="checkbox" name="stolpersteine" id="st7" value="Unterwegs sein"><label for="st7">Unterwegs sein</label></div>
+    <div class="antwort"><input type="checkbox" name="stolpersteine" id="st8" value="Dranbleiben"><label for="st8">Dranbleiben</label></div>
+    </div>
+    </div>
+  <div class="q"><label class="feld-titel" for="q22">Was hast du schon probiert, das nicht funktioniert hat?</label><p class="hilfe">Damit wir es nicht wiederholen.</p><div class="feld"><textarea id="q22" name="probiert"></textarea></div></div>
+  <div class="q"><label class="feld-titel" for="q23">Was möchtest du mir noch mitgeben?</label><p class="hilfe">Alles, was dir wichtig ist und oben keinen Platz gefunden hat.</p><div class="feld"><textarea id="q23" name="sonstiges"></textarea></div></div>
+  <div class="q" id="q-mappe">
+    <p class="feld-titel" id="q24">Möchtest du deinen Plan auch gedruckt?</p>
+    <p class="hilfe">Ich schicke dir deinen Plan kostenlos in der HighQualityFoods-Mappe nach Hause (innerhalb Deutschlands). Die PDF bekommst du in jedem Fall per E-Mail.</p>
+    <div class="antworten" role="group" aria-labelledby="q24">
+    <div class="antwort"><input type="radio" name="mappe" id="map1" value="Ja"><label for="map1">Ja, Mappe kostenlos nach Hause</label></div>
+    <div class="antwort"><input type="radio" name="mappe" id="map2" value="Nein"><label for="map2">Nein, mir reicht die PDF</label></div>
+    </div>
+    <div id="mappe-adresse" hidden>
+    <div class="feld"><label for="q25">Straße und Hausnummer</label><input id="q25" type="text" name="post_strasse" autocomplete="address-line1" placeholder="z. B. Musterstraße 12"></div>
+    <div class="feld"><label for="q26">Adresszusatz <span>(optional)</span></label><input id="q26" type="text" name="post_zusatz" autocomplete="address-line2" placeholder="z. B. c/o, Hinterhaus"></div>
+    <div class="nebeneinander">
+    <div class="feld"><label for="q27">PLZ</label><input id="q27" type="text" name="post_plz" autocomplete="postal-code" inputmode="numeric" maxlength="5" placeholder="z. B. 65232"></div>
+    <div class="feld"><label for="q28">Ort</label><input id="q28" type="text" name="post_ort" autocomplete="address-level2" placeholder="z. B. Taunusstein"></div>
+    </div>
+    </div>
+    </div>
+</div>
+
+    <div class="absenden">
+      <p class="fehler" id="details-fehler" role="alert" hidden></p>
+      <button type="submit" class="btn btn-plan btn-gross">Details absenden</button>
+    </div>
+    </form>
+  </div>
+  <div class="wrap schmal" id="details-danke" hidden>
+    <h1 tabindex="-1">Danke, alles ist bei mir.</h1>
+    <div class="bogen"><p class="hilfe">Ich melde mich per E‑Mail bei dir. Schau zur Sicherheit auch in deinen Spam-Ordner. Falls etwas nicht stimmt, schreib mir an <a href="mailto:kontakt@highqualityfoods.de">kontakt@highqualityfoods.de</a>.</p>
+    <a class="btn btn-navy" href="/rezepte.html" style="margin-top:22px">Bis dahin: Rezepte ansehen</a></div>
+  </div>
+</section>
+
+<template data-admin>
+<div class="verwaltung">
   <div class="admin-panel" id="admin-panel">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+    <div class="rh">
       <h3>Fragebogen-Anfragen</h3>
       <button type="button" class="refresh-btn" id="refresh-btn" onclick="loadRequests()">↻ Aktualisieren</button>
     </div>
     <div class="sub" id="admin-sub">Lädt…</div>
     <div id="req-list"></div>
   </div>
-  </template>
-
-  <!-- Formular -->
-  <div id="form-view">
-    <div id="landing">
-    <div class="fb-head">
-      <div class="kicker">Ernährungsplan</div>
-      <h1>Dein 4-Wochen-Ernährungsplan, gebaut für deinen Alltag.</h1>
-      <p>Ein Booklet mit 10–15 Seiten und 30 Gerichten, ein 4-Wochen-Logbuch und wöchentliche Check-ups mit mir. Per Post in einer Mappe zu dir nach Hause.</p>
-      <div class="hero-price"><b>64,99 €</b> einmalig · Studierende 49,99 €</div>
-      <a class="btn btn-dark hero-cta" href="#anfrage">Fragebogen starten <i class="ti ti-arrow-right"></i></a>
-      <div class="hero-note">Dauert 1 Minute und ist unverbindlich. Du zahlst erst nach meinem Angebot.</div>
-    </div>
-
-    <div class="sample">
-      <h2>So sieht dein Plan aus</h2>
-      <p>Kein Standard-PDF, sondern ein Plan aus deinen eigenen Antworten.</p>
-      <div class="sample-imgs">
-        <div class="sample-shot"><img src="img/hqf-beispielplan-a.jpg" alt="Beispielseite: Zusammenfassung von Alltag, Vorlieben und Stolpersteinen" loading="lazy"></div>
-        <div class="sample-shot"><img src="img/hqf-beispielplan-fruehstueck.jpg" alt="Beispielseite: Frühstücksrezepte mit Zutaten, Zubereitung und Nährwerten" width="1012" height="1432" loading="lazy"></div>
-      </div>
-      <div class="sample-note">Beispiel mit der fiktiven Person „Lena“. Dein Plan wird anders aussehen.</div>
-    </div>
-
-    <div class="steps">
-      <h2>So läuft es ab</h2>
-      <ol>
-        <li><span class="s-n">1</span><span><b>Fragebogen</b> ausfüllen: 1 Minute, unverbindlich.</span></li>
-        <li><span class="s-n">2</span><span><b>Angebot per E-Mail:</b> Ich melde mich persönlich, du zahlst per Überweisung oder Bitcoin (Lightning).</span></li>
-        <li><span class="s-n">3</span><span><b>Details:</b> Du erzählst mir von deinem Alltag und Geschmack (ca. 5 Minuten).</span></li>
-        <li><span class="s-n">4</span><span><b>Dein Plan kommt:</b> in der Regel innerhalb von 3 Werktagen nach Zahlungseingang als PDF per E-Mail, die Mappe zeitgleich per Post.</span></li>
-      </ol>
-    </div>
-
-    <div class="why">
-      <h2>Warum ein Plan von HighQualityFoods?</h2>
-      <p>Kein 08/15-Plan von der Stange — sondern einer, der genau auf deinen Alltag angepasst ist.</p>
-      <div class="why-benefits">
-        <div><i class="ti ti-clock"></i><div class="b-t">Alltagstauglich</div><div class="b-d">Die Gerichte stehen in 5 bis 30 Minuten auf dem Tisch.</div></div>
-        <div><i class="ti ti-shopping-cart"></i><div class="b-t">Fertige Einkaufsliste</div><div class="b-d">Einmal einkaufen, entspannt durch die Woche.</div></div>
-        <div><i class="ti ti-adjustments-heart"></i><div class="b-t">Auf dich zugeschnitten</div><div class="b-d">Deine Allergien, dein Geschmack, deine Zeit.</div></div>
-      </div>
-      <div class="why-included has-img">
-        <div class="inc-imgs">
-          <img class="inc-img" src="img/hqf-mappe-foto.jpg" alt="HighQualityFoods-Mappe mit herausschauendem 4-Wochen-Plan" width="840" height="875" loading="lazy">
-          <img class="inc-img" src="img/hqf-logbuch-kuehlschrank.jpg" alt="4-Wochen-Logbuch mit Magnet am Kühlschrank" width="840" height="991" loading="lazy">
-        </div>
-        <div>
-          <div class="inc-kicker">Dein 4-Wochen-Plan</div>
-          <h3>Alles drin.</h3>
-          <ul>
-            <li>Booklet mit 10–15 Seiten, aus deinen Antworten geschrieben</li>
-            <li>30 passende Gerichte mit Zubereitung</li>
-            <li>Einkaufslisten und Nährwerte</li>
-            <li>4-Wochen-Logbuch zum Abhaken</li>
-            <li>Wöchentliche Check-ups mit mir</li>
-            <li>Alles in der HighQualityFoods-Mappe per Post (kostenlos innerhalb Deutschlands), plus PDF per E-Mail</li>
-            <li>Einmal kostenlos anpassbar</li>
-          </ul>
-          <div class="inc-price">Einmalig 64,99 € · Studierende 49,99 € · <a href="#anfrage">Jetzt anfragen</a></div>
-        </div>
-      </div>
-      <p class="why-story">Ich esse dank meiner Mom seit ich denken kann gesund — und genau dieses Mindset möchte ich mit dir teilen. Für alle, die sich einfach mal was Gutes tun wollen. ❤️</p>
-      <p class="why-sign">Leon, Taunusstein</p>
-    </div>
-
-    <div id="hqf-story" style="margin-bottom:48px;"></div>
-
-    <div id="hqf-reviews" data-variant="light" data-limit="4" style="margin-bottom:48px;"></div>
-
-    <div id="hqf-partners" style="margin-bottom:48px;"></div>
-
-    <section class="faq">
-      <h2>Häufige Fragen</h2>
-      <details>
-        <summary>Zahlt die Krankenkasse den Ernährungsplan?</summary>
-        <p>Nein. Krankenkassen bezuschussen zertifizierte Präventionskurse. Mein Angebot ist kein Kurs, sondern ein persönlicher 4-Wochen-Plan für einmalig 64,99 € (Studierende 49,99 €), ohne App, ohne Abo und ohne lange Laufzeit.</p>
-      </details>
-      <details>
-        <summary>Ist das eine medizinische Ernährungsberatung?</summary>
-        <p>Nein. Der Plan ist für gesunde Erwachsene gedacht, die alltagstauglicher und bewusster essen wollen. Bei Erkrankungen, Essstörungen oder in der Schwangerschaft sprich bitte zuerst mit deiner Ärztin oder deinem Arzt.</p>
-      </details>
-      <details>
-        <summary>Kann ich den Plan überall in Deutschland bekommen?</summary>
-        <p>Ja, egal wo du wohnst. Der Plan kommt als PDF per E-Mail, die gedruckte Mappe verschicke ich kostenlos innerhalb Deutschlands.</p>
-      </details>
-      <details>
-        <summary>Wie schnell bekomme ich meinen Plan?</summary>
-        <p>In der Regel innerhalb von 3 Werktagen nach Zahlungseingang als PDF per E-Mail, die Mappe geht zeitgleich per Post raus.</p>
-      </details>
-      <details>
-        <summary>Brauche ich eine App?</summary>
-        <p>Nein. Du bekommst den Plan gedruckt in einer Mappe und als PDF. Abhaken kannst du im 4-Wochen-Logbuch, ganz ohne Kalorien-Tracking-App.</p>
-      </details>
-    </section>
-    </div>
-
-    <form id="fb-form" novalidate>
-      <div id="step1">
-      <div class="form-head" id="anfrage">
-        <h2>Unverbindlich anfragen</h2>
-        <p>Ein paar Angaben reichen. Ich melde mich mit meinem Angebot per E-Mail.</p>
-      </div>
-      <p class="draft-note" id="draft-note" style="margin-top:12px;">💾 Deine Antworten werden automatisch auf diesem Gerät zwischengespeichert.</p>
-
-      <div class="q">
-        <div class="row">
-          <div><span class="col-label">Name <span class="req">*</span></span><input type="text" name="name" autocomplete="name" required></div>
-          <div><span class="col-label">E-Mail <span class="req">*</span></span><input type="email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required></div>
-        </div>
-      </div>
-      <div class="q">
-        <label class="q-title">Was ist dein Ziel?</label>
-        <div class="hint">Ein Satz reicht. Beschreibe in eigenen Worten, was du erreichen möchtest.</div>
-        <textarea name="ziel"></textarea>
-      </div>
-      <div class="q">
-        <label class="q-title">Bist du Student/in?</label>
-        <div class="hint">Studierende zahlen 49,99 € statt 64,99 €. Den Nachweis (z. B. Studierendenausweis) schickst du mir einfach per Mail.</div>
-        <div class="opts">
-          <span class="opt"><input type="radio" name="student" id="stu1" value="Ja"><label for="stu1">Ja</label></span>
-          <span class="opt"><input type="radio" name="student" id="stu2" value="Nein"><label for="stu2">Nein</label></span>
-        </div>
-      </div>
-      <details class="code-toggle" id="code-toggle">
-        <summary>Ich habe einen Aktionscode</summary>
-        <input type="text" name="empfehlung" placeholder="z. B. GYM-MUSTERFIT">
-        <div class="hint" style="margin-top:8px;">Falls dich ein Studio, Trainer oder Partner empfohlen hat — trag hier den Code ein.</div>
-      </details>
-
-      <div class="price-box" id="preis">
-        <div class="pb-kicker">Dein 4-Wochen-Plan</div>
-        <div class="pb-row">
-          <div><div class="pb-label">Regulär</div><div class="pb-price">64,99 €</div><div class="pb-note">einmalig</div></div>
-          <div class="pb-div"></div>
-          <div><div class="pb-label">Für Studierende</div><div class="pb-price">49,99 €</div><div class="pb-note">mit gültigem Nachweis</div></div>
-        </div>
-        <p class="pb-foot">Unverbindliche Anfrage — du zahlst erst, nachdem ich mich bei dir gemeldet habe. Zahlung per Überweisung oder Bitcoin (⚡ Lightning)<button type="button" class="ln-i" popovertarget="ln-info" aria-label="Was ist Bitcoin Lightning?">i</button></p>
-      </div>
-
-      <div class="disclaimer">
-        <strong>Wichtiger Hinweis.</strong> Die Vorschläge dienen der allgemeinen Information rund um Genuss und Alltagsgestaltung. Sie sind keine medizinische oder diätetische Beratung und ersetzen keine Diagnose oder Behandlung durch Ärztinnen, Ärzte oder zugelassene Ernährungsfachkräfte. Bei Erkrankungen, in Schwangerschaft und Stillzeit, bei Medikamenteneinnahme oder einem auffälligen Verhältnis zum Essen wende dich bitte an eine Fachperson. Angaben zu Alter, Größe und Gewicht sind freiwillig; teile hier keine Diagnosen oder Befunde mit. Deine Daten werden nur für deinen Vorschlag genutzt, nicht weitergegeben und auf Wunsch gelöscht.
-      </div>
-      <label class="consent">
-        <input type="checkbox" id="consent" required>
-        <span>Ich willige ein, dass meine Angaben – einschließlich gesundheitsbezogener Angaben wie Allergien und Unverträglichkeiten – verarbeitet werden, um mich zu kontaktieren und meinen persönlichen Plan zu erstellen. Diese Einwilligung kann ich jederzeit per E-Mail widerrufen. Mehr in der <a href="impressum.html#datenschutz">Datenschutzerklärung</a>. Das Absenden ist unverbindlich; es gelten die <a href="agb.html">AGB</a>.</span>
-      </label>
-
-      <button type="submit" class="submit-btn" id="submit-btn">Unverbindlich anfragen</button>
-      </div>
-
-      <div id="step2" hidden>
-      <div class="form-head">
-        <h2 id="step2-title">Erzähl mir von deinem Alltag</h2>
-        <p id="step2-text">Damit dein Plan wirklich zu dir passt, brauche ich ein Gefühl für deinen Alltag und deinen Geschmack. Nimm dir fünf Minuten Zeit und antworte so ehrlich wie möglich — es gibt keine falschen Antworten.</p>
-      </div>
-
-      <div class="section-label">01 — Über dich</div>
-      <div class="q">
-        <span class="col-label">Wohnort (Stadt / Region)</span>
-        <input type="text" name="wohnort" autocomplete="address-level2" placeholder="z. B. Köln">
-        <div class="hint" style="margin-top:8px;">Hilft mir bei saisonalen und regional verfügbaren Zutaten.</div>
-      </div>
-      <div class="q">
-        <div class="row">
-          <div><span class="col-label">Alter</span><input type="text" name="alter" inputmode="numeric" placeholder="z. B. 28"></div>
-          <div><span class="col-label">Größe (cm)</span><input type="text" name="groesse" inputmode="decimal" placeholder="z. B. 178"></div>
-          <div><span class="col-label">Gewicht (kg)</span><input type="text" name="gewicht" inputmode="decimal" placeholder="z. B. 72,5"></div>
-        </div>
-        <div class="hint" style="margin-top:8px;">Freiwillige Angabe — hilft mir bei realistischen Portionsempfehlungen. Bitte keine Diagnosen oder Befunde.</div>
-      </div>
-      <div class="q">
-        <label class="q-title">Wie sieht ein normaler Tag bei dir aus?</label>
-        <div class="hint">Arbeitszeiten, Schule, Studium, Schichtdienst, viel unterwegs?</div>
-        <textarea name="normaler_tag"></textarea>
-      </div>
-      <div class="q">
-        <label class="q-title">Wie oft in der Woche treibst du Sport, und welchen Sport?</label>
-        <div class="hint">Auch Spazieren, Radfahren zur Arbeit oder Tanzen zählt.</div>
-        <div class="opts" style="margin-bottom:10px;">
-          <span class="opt"><input type="radio" name="sport_haeufigkeit" id="sp1" value="Selten"><label for="sp1">Selten</label></span>
-          <span class="opt"><input type="radio" name="sport_haeufigkeit" id="sp2" value="1–2×"><label for="sp2">1–2×</label></span>
-          <span class="opt"><input type="radio" name="sport_haeufigkeit" id="sp3" value="3–4×"><label for="sp3">3–4×</label></span>
-          <span class="opt"><input type="radio" name="sport_haeufigkeit" id="sp4" value="5×+"><label for="sp4">5×+</label></span>
-        </div>
-        <input type="text" name="sport_welcher" placeholder="Welchen Sport?">
-      </div>
-
-      <div class="section-label">02 — Dein Geschmack</div>
-      <div class="q"><label class="q-title">Was ist dein Lieblingsessen?</label><div class="hint">Das Gericht, auf das du dich immer freust.</div><input type="text" name="lieblingsessen"></div>
-      <div class="q"><label class="q-title">Was ist dein Lieblings-Dessert?</label><input type="text" name="lieblingsdessert"></div>
-      <div class="q"><label class="q-title">Welche Lebensmittel würdest du gerne weglassen?</label><div class="hint">Dinge, von denen du dir selbst weniger wünschst.</div><textarea name="weglassen"></textarea></div>
-      <div class="q"><label class="q-title">Welche Lebensmittel magst du überhaupt nicht?</label><div class="hint">Kommt mir nicht auf den Teller.</div><textarea name="mag_nicht"></textarea></div>
-
-      <div class="section-label">03 — Dein Alltag in der Küche</div>
-      <div class="q">
-        <label class="q-title">Wie viel Zeit möchtest du täglich fürs Kochen einplanen?</label>
-        <div class="opts">
-          <span class="opt"><input type="radio" name="kochzeit" id="kz1" value="Unter 15 Min."><label for="kz1">Unter 15 Min.</label></span>
-          <span class="opt"><input type="radio" name="kochzeit" id="kz2" value="15–30 Min."><label for="kz2">15–30 Min.</label></span>
-          <span class="opt"><input type="radio" name="kochzeit" id="kz3" value="30–45 Min."><label for="kz3">30–45 Min.</label></span>
-          <span class="opt"><input type="radio" name="kochzeit" id="kz4" value="Zeit ist kein Problem"><label for="kz4">Zeit ist kein Problem</label></span>
-        </div>
-      </div>
-      <div class="q">
-        <label class="q-title">Wie viele Mahlzeiten passen realistisch in deinen Tag?</label>
-        <div class="opts">
-          <span class="opt"><input type="radio" name="mahlzeiten" id="mz1" value="2"><label for="mz1">2</label></span>
-          <span class="opt"><input type="radio" name="mahlzeiten" id="mz2" value="3"><label for="mz2">3</label></span>
-          <span class="opt"><input type="radio" name="mahlzeiten" id="mz3" value="4"><label for="mz3">4</label></span>
-          <span class="opt"><input type="radio" name="mahlzeiten" id="mz4" value="5 oder mehr"><label for="mz4">5 oder mehr</label></span>
-        </div>
-      </div>
-      <div class="q">
-        <label class="q-title">Frühstückst du?</label>
-        <div class="opts">
-          <span class="opt"><input type="radio" name="fruehstueck" id="fr1" value="Immer"><label for="fr1">Immer</label></span>
-          <span class="opt"><input type="radio" name="fruehstueck" id="fr2" value="Manchmal"><label for="fr2">Manchmal</label></span>
-          <span class="opt"><input type="radio" name="fruehstueck" id="fr3" value="Nie"><label for="fr3">Nie</label></span>
-        </div>
-      </div>
-      <div class="q">
-        <label class="q-title">Wie oft isst du auswärts oder bestellst?</label>
-        <div class="opts">
-          <span class="opt"><input type="radio" name="auswaerts" id="aw1" value="Selten"><label for="aw1">Selten</label></span>
-          <span class="opt"><input type="radio" name="auswaerts" id="aw2" value="1–2× pro Woche"><label for="aw2">1–2× pro Woche</label></span>
-          <span class="opt"><input type="radio" name="auswaerts" id="aw3" value="3–4× pro Woche"><label for="aw3">3–4× pro Woche</label></span>
-          <span class="opt"><input type="radio" name="auswaerts" id="aw4" value="Fast täglich"><label for="aw4">Fast täglich</label></span>
-        </div>
-      </div>
-      <div class="q"><label class="q-title">Kochst du für dich allein oder für mehrere Personen?</label><input type="text" name="kochen_fuer"></div>
-      <div class="q"><label class="q-title">Was kochst du schon regelmäßig und gerne?</label><div class="hint">Gerichte, die du im Schlaf hinbekommst.</div><textarea name="kocht_gerne"></textarea></div>
-
-      <div class="section-label">04 — Vorlieben & Unverträglichkeiten</div>
-      <div class="q">
-        <label class="q-title">Ernährst du dich nach einem bestimmten Prinzip?</label>
-        <div class="opts">
-          <span class="opt"><input type="checkbox" name="prinzip" id="pr1" value="Keine Vorgaben"><label for="pr1">Keine Vorgaben</label></span>
-          <span class="opt"><input type="checkbox" name="prinzip" id="pr2" value="Vegetarisch"><label for="pr2">Vegetarisch</label></span>
-          <span class="opt"><input type="checkbox" name="prinzip" id="pr3" value="Vegan"><label for="pr3">Vegan</label></span>
-          <span class="opt"><input type="checkbox" name="prinzip" id="pr4" value="Pescetarisch"><label for="pr4">Pescetarisch</label></span>
-          <span class="opt"><input type="checkbox" name="prinzip" id="pr5" value="Halal"><label for="pr5">Halal</label></span>
-          <span class="opt"><input type="checkbox" name="prinzip" id="pr6" value="Koscher"><label for="pr6">Koscher</label></span>
-          <span class="opt"><input type="checkbox" name="prinzip" id="pr7" value="Sonstiges"><label for="pr7">Sonstiges</label></span>
-        </div>
-      </div>
-      <div class="q"><label class="q-title">Gibt es Lebensmittel, die du nicht verträgst?</label><div class="hint">Z. B. Laktose, Gluten, Nüsse — nur was du selbst weißt.</div><textarea name="unvertraeglichkeiten"></textarea></div>
-
-      <div class="section-label">05 — Deine Stolpersteine</div>
-      <div class="q">
-        <label class="q-title">An welcher Stelle fällt dir gutes Essen im Alltag am schwersten?</label>
-        <div class="hint">Mehrfachauswahl möglich — genau hier setzt dein Plan an.</div>
-        <div class="opts">
-          <span class="opt"><input type="checkbox" name="stolpersteine" id="st1" value="Lust auf Süßes"><label for="st1">Lust auf Süßes</label></span>
-          <span class="opt"><input type="checkbox" name="stolpersteine" id="st2" value="Snacken zwischendurch"><label for="st2">Snacken zwischendurch</label></span>
-          <span class="opt"><input type="checkbox" name="stolpersteine" id="st3" value="Die Abendstunden"><label for="st3">Die Abendstunden</label></span>
-          <span class="opt"><input type="checkbox" name="stolpersteine" id="st4" value="Essen bei Stress"><label for="st4">Essen bei Stress</label></span>
-          <span class="opt"><input type="checkbox" name="stolpersteine" id="st5" value="Portionsgrößen"><label for="st5">Portionsgrößen</label></span>
-          <span class="opt"><input type="checkbox" name="stolpersteine" id="st6" value="Vorausplanen"><label for="st6">Vorausplanen</label></span>
-          <span class="opt"><input type="checkbox" name="stolpersteine" id="st7" value="Unterwegs sein"><label for="st7">Unterwegs sein</label></span>
-          <span class="opt"><input type="checkbox" name="stolpersteine" id="st8" value="Dranbleiben"><label for="st8">Dranbleiben</label></span>
-        </div>
-      </div>
-      <div class="q"><label class="q-title">Was hast du schon probiert, das nicht funktioniert hat?</label><div class="hint">Damit wir es nicht wiederholen.</div><textarea name="probiert"></textarea></div>
-      <div class="q"><label class="q-title">Was möchtest du mir noch mitgeben?</label><div class="hint">Alles, was dir wichtig ist und oben keinen Platz gefunden hat.</div><textarea name="sonstiges"></textarea></div>
-
-      <div class="q" id="q-mappe">
-        <label class="q-title">Möchtest du deinen Plan auch gedruckt? <span class="req">*</span></label>
-        <div class="hint">Ich schicke dir deinen Plan kostenlos in der HighQualityFoods-Mappe nach Hause (innerhalb Deutschlands). Die PDF bekommst du in jedem Fall per E-Mail.</div>
-        <div class="opts" id="mappe-opts">
-          <span class="opt"><input type="radio" name="mappe" id="map1" value="Ja"><label for="map1">Ja, Mappe kostenlos nach Hause</label></span>
-          <span class="opt"><input type="radio" name="mappe" id="map2" value="Nein"><label for="map2">Nein, mir reicht die PDF</label></span>
-        </div>
-        <div id="mappe-adresse" hidden style="margin-top:18px;">
-          <div style="margin-bottom:14px;"><span class="col-label">Straße und Hausnummer <span class="req">*</span></span><input type="text" name="post_strasse" autocomplete="address-line1" placeholder="z. B. Musterstraße 12"></div>
-          <div style="margin-bottom:14px;"><span class="col-label">Adresszusatz <span style="color:rgba(26,35,50,.4);font-weight:400;">(optional)</span></span><input type="text" name="post_zusatz" autocomplete="address-line2" placeholder="z. B. c/o, Hinterhaus"></div>
-          <div class="row">
-            <div style="flex:0 1 130px;min-width:110px;"><span class="col-label">PLZ <span class="req">*</span></span><input type="text" name="post_plz" autocomplete="postal-code" inputmode="numeric" maxlength="5" placeholder="z. B. 65232"></div>
-            <div><span class="col-label">Ort <span class="req">*</span></span><input type="text" name="post_ort" autocomplete="address-level2" placeholder="z. B. Taunusstein"></div>
-          </div>
-        </div>
-      </div>
-
-      <button type="submit" class="submit-btn" id="details-btn" style="margin-top:12px;">Details absenden</button>
-      <button type="button" class="skip-btn" id="skip-btn">Später ergänzen</button>
-      </div>
-
-      <div class="form-err" id="form-err">Bitte fülle Name, E-Mail und die Einwilligung aus.</div>
-    </form>
-  </div>
-
-  <!-- Danke -->
-  <div class="thanks" id="thanks">
-    <i class="ti ti-circle-check"></i>
-    <h2>Vielen Dank!</h2>
-    <p>Deine Angaben sind bei mir angekommen. Ich melde mich in Kürze per E-Mail bei dir<span id="sent-to-wrap"> – an <b id="sent-to"></b></span>.</p>
-    <p id="later-note" style="font-size:13.5px;margin-top:14px;" hidden>Den Link für deine Details schicke ich dir zusammen mit meinem Angebot.</p>
-    <p style="font-size:13.5px;margin-top:14px;">Schau zur Sicherheit auch in deinen Spam-Ordner. Falls die Adresse nicht stimmt, schreib mir einfach an <a href="mailto:kontakt@highqualityfoods.de" style="color:#8fa8b8;">kontakt@highqualityfoods.de</a>.</p>
-  </div>
-
+  
 </div>
+<script src="/verwaltung/anfragen.js"></script>
+</template>
+</main>
 
-<footer class="site-footer">
+<footer class="fuss">
   <div class="wrap">
-    <div class="foot-top">
-      <p class="foot-tag">Gesunde, alltagstaugliche Rezepte mit echten Zutaten — einfach erklärt und mit Liebe gemacht.</p>
-      <div class="foot-cols">
-        <div class="foot-col">
-          <h4>Entdecken</h4>
-          <a href="rezepte.html">Rezepte</a>
-          <a href="blog.html">Blog</a>
-          <a href="about.html">About</a>
-          <a href="ernaehrungsplan.html">Ernährungsplan</a>
-          <a href="ernaehrungsplan-taunusstein.html">Ernährungsplan Taunusstein</a>
-          <a href="newsletter.html">Newsletter</a>
-        </div>
-        <div class="foot-col">
-          <h4>Folgen</h4>
-          <a href="https://www.instagram.com/highqualityfoods.de/" target="_blank" rel="noopener">Instagram</a>
-          <a href="https://www.tiktok.com/@highqualityfoods" target="_blank" rel="noopener">TikTok</a>
-          <a href="mailto:kontakt@highqualityfoods.de">E-Mail</a>
-        </div>
-        <div class="foot-col">
-          <h4>Bezahlen</h4>
-          <span>Überweisung</span>
-          <span>Bitcoin (⚡ Lightning)<button type="button" class="ln-i" popovertarget="ln-info" aria-label="Was ist Bitcoin Lightning?">i</button></span>
-        </div>
+    <div class="spalten">
+      <p class="marke">HighQualityFoods</p>
+      <div>
+        <h2>Entdecken</h2>
+        <a href="/ernaehrungsplan.html">Ernährungsplan</a>
+        <a href="/ernaehrungsplan-taunusstein.html">Ernährungsplan Taunusstein</a>
+        <a href="/rezepte.html">Rezepte</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/about.html">About</a>
+        <a href="/newsletter.html">Newsletter</a>
+      </div>
+      <div>
+        <h2>Kontakt</h2>
+        <a href="mailto:kontakt@highqualityfoods.de">E-Mail</a>
+        <a href="https://www.instagram.com/highqualityfoods.de/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@highqualityfoods" target="_blank" rel="noopener">TikTok</a>
+      </div>
+      <div>
+        <h2>Bezahlen</h2>
+        <span class="zeile">Überweisung</span>
+        <span class="zeile">Bitcoin (Lightning)<button type="button" class="ln-i" popovertarget="ln-info" aria-label="Was ist Bitcoin Lightning?">i</button></span>
       </div>
     </div>
-    <div class="wordmark">High<span>Quality</span>Foods</div>
-    <div class="foot-bottom">
-      <span>© 2026 HighQualityFoods — Mit Liebe gemacht. &nbsp;·&nbsp; <a href="impressum.html">Impressum &amp; Datenschutz</a> &nbsp;·&nbsp; <a href="agb.html">AGB &amp; Widerruf</a> &nbsp;·&nbsp; <a href="#" onclick="hqfCookieSettings();return false;">Cookie-Einstellungen</a></span>
-      <template data-admin><button id="footer-admin-btn" onclick="window.hqfLogout();location.reload();">Abmelden</button></template>
+    <div class="recht">
+      <span>© 2026 HighQualityFoods</span>
+      <a href="/impressum.html">Impressum &amp; Datenschutz</a>
+      <a href="/agb.html">AGB &amp; Widerruf</a>
+      <a href="#" onclick="hqfCookieSettings();return false;">Cookie-Einstellungen</a>
     </div>
   </div>
 </footer>
-
-<script>
-  const TABLE = 'plan_requests';
-  let isAdmin = window.hqfMountAdmin();
-
-  // Häufige Tippfehler bei E-Mail-Domains erkennen
-  const MAIL_FIX = { 'gmial.com':'gmail.com','gmai.com':'gmail.com','gmail.de':'gmail.com','gamil.com':'gmail.com','gmail.co':'gmail.com','gmx.d':'gmx.de','gmx.com':'gmx.de','gmx.ed':'gmx.de','web.d':'web.de','wbe.de':'web.de','icloud.de':'icloud.com','iclod.com':'icloud.com','icoud.com':'icloud.com','outlok.com':'outlook.com','outlook.d':'outlook.de','hotmial.com':'hotmail.com','hotmail.d':'hotmail.de','t-onlin.de':'t-online.de','tonline.de':'t-online.de','yahooo.de':'yahoo.de','yaho.de':'yahoo.de' };
-  function emailTypo(email) {
-    const at = email.lastIndexOf('@'); if (at < 0) return null;
-    const dom = email.slice(at + 1).toLowerCase();
-    return MAIL_FIX[dom] ? email.slice(0, at + 1) + MAIL_FIX[dom] : null;
-  }
-  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
-
-  // ── Zwei Stufen: 1 = Kurzanfrage, 2 = Details (direkt danach oder später über ?details=ID) ──
-  const STEP1_FIELDS = ['name', 'email', 'ziel', 'student', 'empfehlung'];
-  const urlParams = new URLSearchParams(location.search);
-  const detailsParam = urlParams.get('details');
-  let stage = 1;
-  let anfrageId = detailsParam && /^[A-Za-z0-9-]{8,64}$/.test(detailsParam) ? detailsParam : null;
-  let viaLink = !!anfrageId;
-  function newAnfrageId() { return window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + '-' + Math.random().toString(36).slice(2); }
-  function showStep2(email) {
-    stage = 2;
-    document.getElementById('landing').hidden = true;
-    document.getElementById('step1').hidden = true;
-    document.getElementById('step2').hidden = false;
-    document.getElementById('form-err').style.display = 'none';
-    if (viaLink) document.getElementById('skip-btn').hidden = true;
-    else {
-      document.getElementById('step2-title').textContent = 'Deine Anfrage ist angekommen.';
-      document.getElementById('step2-text').textContent = 'Mein Angebot schicke ich dir an ' + email + '. Damit dein Plan wirklich zu dir passt, brauche ich noch ein Gefühl für deinen Alltag und Geschmack. Das dauert etwa fünf Minuten und geht jetzt oder später über den Link in meiner Mail.';
-    }
-    window.scrollTo(0, 0);
-  }
-  function showThanks(email, later) {
-    submitted = true; clearDraft();
-    document.getElementById('sent-to').textContent = email;
-    document.getElementById('sent-to-wrap').hidden = !email;
-    document.getElementById('later-note').hidden = !later;
-    document.getElementById('form-view').style.display = 'none';
-    document.getElementById('thanks').style.display = 'block';
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  // ── Formular absenden ──
-  document.getElementById('fb-form').addEventListener('submit', async function (e) {
-    e.preventDefault();
-    const f = e.target;
-    const err = document.getElementById('form-err');
-    const name = f.name.value.trim(), email = f.email.value.trim();
-    f.querySelectorAll('.field-err').forEach(el => el.classList.remove('field-err'));
-    let bad = null, msg = '';
-    if (stage === 1) {
-      if (!name) { bad = f.name; msg = 'Bitte trag deinen Namen ein.'; }
-      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { bad = f.email; msg = 'Bitte prüf deine E-Mail-Adresse – sie scheint nicht vollständig zu sein.'; }
-      else if (!document.getElementById('consent').checked) { bad = document.getElementById('consent'); msg = 'Bitte setz noch den Haken bei der Einwilligung.'; }
-    } else {
-      if (!f.mappe.value) { bad = document.getElementById('mappe-opts'); msg = 'Bitte wähl noch aus, ob du die gedruckte Mappe möchtest.'; }
-      else if (f.mappe.value === 'Ja' && !f.post_strasse.value.trim()) { bad = f.post_strasse; msg = 'Bitte trag Straße und Hausnummer für die Mappe ein.'; }
-      else if (f.mappe.value === 'Ja' && !/^\d{5}$/.test(f.post_plz.value.trim())) { bad = f.post_plz; msg = 'Bitte trag eine fünfstellige Postleitzahl ein – die Mappe verschicke ich innerhalb Deutschlands.'; }
-      else if (f.mappe.value === 'Ja' && !f.post_ort.value.trim()) { bad = f.post_ort; msg = 'Bitte trag deinen Ort für die Mappe ein.'; }
-    }
-    if (bad) {
-      err.textContent = msg; err.style.display = 'block';
-      bad.classList.add('field-err');
-      bad.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      setTimeout(() => bad.focus({ preventScroll: true }), 400);
-      return;
-    }
-    const typo = stage === 1 ? emailTypo(email) : null;
-    if (typo && f.dataset.typoChecked !== email) {
-      f.dataset.typoChecked = email;
-      err.innerHTML = 'Meintest du <b>' + esc(typo) + '</b>? <button type="button" id="typo-fix" style="background:none;border:none;color:#1a2332;text-decoration:underline;cursor:pointer;font:inherit;">Übernehmen</button> – oder klick nochmal auf „Absenden“, wenn deine Adresse stimmt.';
-      err.style.display = 'block';
-      document.getElementById('typo-fix').onclick = function () { f.email.value = typo; f.dataset.typoChecked = typo; err.style.display = 'none'; saveDraft(); };
-      return;
-    }
-    err.style.display = 'none';
-    const btn = document.getElementById(stage === 1 ? 'submit-btn' : 'details-btn');
-    const btnText = btn.textContent;
-    btn.disabled = true; btn.textContent = 'Wird gesendet…';
-
-    if (!anfrageId) anfrageId = newAnfrageId();
-    const fd = new FormData(f);
-    const payload = {};
-    for (const [k, v] of fd.entries()) {
-      if (stage === 1 && !STEP1_FIELDS.includes(k)) continue;
-      if (v === '') continue;
-      if (payload[k] !== undefined) { payload[k] = [].concat(payload[k], v); }
-      else { payload[k] = v; }
-    }
-    if (name) payload.name = name;
-    if (email) payload.email = email;
-    ['post_strasse', 'post_zusatz', 'post_plz', 'post_ort'].forEach(k => { if (payload[k] !== undefined) payload[k] = payload[k].trim(); });
-    payload.anfrage_id = anfrageId;
-    payload.stufe = stage === 1 ? 'kurz' : 'details';
-    payload.eingereicht_am = new Date().toISOString();
-
-    try {
-      const res = await fetch(window.SUPABASE_URL + '/rest/v1/' + TABLE, {
-        method: 'POST',
-        headers: window.hqfWriteHeaders({ 'Content-Type': 'application/json', Prefer: 'return=minimal' }),
-        body: JSON.stringify({ payload: payload })
-      });
-      if (!res.ok) throw new Error(await res.text());
-      btn.disabled = false; btn.textContent = btnText;
-      if (stage === 1) {
-        // Neu laden landet wieder bei den Details statt bei einer zweiten Anfrage
-        history.replaceState(null, '', location.pathname + '?details=' + encodeURIComponent(anfrageId));
-        showStep2(email);
-      } else showThanks(email, false);
-    } catch (e2) {
-      console.error('[fragebogen]', e2);
-      const isPost = k => k === 'mappe' || k.startsWith('post_');
-      const lines = Object.keys(payload).filter(k => k !== 'eingereicht_am' && k !== 'stufe' && String(payload[k]).trim()).sort((a, b) => isPost(b) - isPost(a)).map(k => (LABELS[k] || k) + ': ' + [].concat(payload[k]).join(', '));
-      const mailto = 'mailto:kontakt@highqualityfoods.de?subject=' + encodeURIComponent('Fragebogen von ' + (name || anfrageId)) + '&body=' + encodeURIComponent(lines.join('\n').slice(0, 1800));
-      err.innerHTML = 'Das Senden hat leider nicht geklappt – deine Antworten sind aber nicht verloren.<br><a class="mail-fallback" href="' + mailto + '">Antworten per E-Mail an mich schicken</a><br><span style="font-size:12.5px;color:rgba(26,35,50,.5);">Oder versuch es in ein paar Minuten noch einmal.</span>';
-      err.style.display = 'block';
-      err.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      btn.disabled = false; btn.textContent = btnText;
-    }
-  });
-  document.getElementById('skip-btn').addEventListener('click', function () { showThanks(document.getElementById('fb-form').email.value.trim(), true); });
-
-  // ── Entwurf: Antworten lokal im Browser merken (wie die Favoriten) ──
-  const DRAFT_KEY = 'hqf-fragebogen-entwurf-v1';
-  const fbForm = document.getElementById('fb-form');
-  let draftTimer = null;
-  function saveDraft() {
-    const data = {};
-    for (const [k, v] of new FormData(fbForm).entries()) {
-      if (data[k] !== undefined) data[k] = [].concat(data[k], v); else data[k] = v;
-    }
-    try { localStorage.setItem(DRAFT_KEY, JSON.stringify(data)); } catch (e) {}
-  }
-  function clearDraft() { clearTimeout(draftTimer); try { localStorage.removeItem(DRAFT_KEY); } catch (e) {} }
-  function restoreDraft() {
-    let data = null;
-    try { data = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'); } catch (e) {}
-    if (!data || !Object.values(data).some(v => [].concat(v).some(x => String(x).trim()))) return;
-    for (const el of fbForm.elements) {
-      if (!el.name || !(el.name in data)) continue;
-      const val = data[el.name];
-      if (el.type === 'checkbox' || el.type === 'radio') el.checked = [].concat(val).includes(el.value);
-      else el.value = Array.isArray(val) ? val[0] : val;
-    }
-    const note = document.getElementById('draft-note');
-    note.innerHTML = '👋 Willkommen zurück – deine bisherigen Antworten sind noch da. <button type="button" id="draft-reset">Neu beginnen</button>';
-    document.getElementById('draft-reset').onclick = function () {
-      if (!confirm('Alle bisherigen Antworten löschen und neu beginnen?')) return;
-      clearDraft(); fbForm.reset(); syncMappe();
-      note.textContent = '💾 Deine Antworten werden automatisch auf diesem Gerät zwischengespeichert.';
-    };
-  }
-  let submitted = false;
-  fbForm.addEventListener('input', function () { if (submitted) return; clearTimeout(draftTimer); draftTimer = setTimeout(saveDraft, 400); });
-  fbForm.addEventListener('change', function () { if (!submitted) saveDraft(); });
-  // Adressfeld nur bei "Ja": sonst deaktiviert, damit keine Adresse mitgeschickt oder gespeichert wird
-  function syncMappe() {
-    const ja = fbForm.mappe.value === 'Ja';
-    document.getElementById('mappe-adresse').hidden = !ja;
-    ['post_strasse', 'post_zusatz', 'post_plz', 'post_ort'].forEach(k => { fbForm[k].disabled = !ja; });
-  }
-  fbForm.addEventListener('change', function (e) { if (e.target.name === 'mappe') syncMappe(); });
-  syncMappe();
-  restoreDraft();
-  syncMappe();
-  // Aktionscode aus dem QR-Link (?ref=CODE) übernehmen
-  const refCode = (urlParams.get('ref') || '').trim();
-  if (/^[\w-]{1,40}$/.test(refCode) && !fbForm.empfehlung.value) {
-    fbForm.empfehlung.value = refCode;
-    document.getElementById('code-toggle').open = true;
-  }
-  if (viaLink) showStep2('');
-
-  // ── Admin ──
-  const LABELS = {
-    anfrage_id:'Anfrage-Nr.', name:'Name', email:'E-Mail', wohnort:'Wohnort', empfehlung:'Empfohlen von', student:'Student/in', mappe:'Gedruckte Mappe', post_strasse:'Straße', post_zusatz:'Adresszusatz', post_plz:'PLZ', post_ort:'Ort', alter:'Alter', groesse:'Größe (cm)', gewicht:'Gewicht (kg)',
-    ziel:'Ziel', normaler_tag:'Normaler Tag', sport_haeufigkeit:'Sport-Häufigkeit', sport_welcher:'Welcher Sport',
-    lieblingsessen:'Lieblingsessen', lieblingsdessert:'Lieblings-Dessert', weglassen:'Würde gerne weglassen', mag_nicht:'Mag gar nicht',
-    kochzeit:'Kochzeit/Tag', mahlzeiten:'Mahlzeiten/Tag', fruehstueck:'Frühstück', auswaerts:'Isst auswärts', kochen_fuer:'Kocht für', kocht_gerne:'Kocht gerne',
-    prinzip:'Ernährungsprinzip', unvertraeglichkeiten:'Unverträglichkeiten',
-    stolpersteine:'Stolpersteine', probiert:'Schon probiert', sonstiges:'Mitteilung'
-  };
-  const ORDER = ['mappe','wohnort','alter','groesse','gewicht','ziel','normaler_tag','sport_haeufigkeit','sport_welcher','lieblingsessen','lieblingsdessert','weglassen','mag_nicht','kochzeit','mahlzeiten','fruehstueck','auswaerts','kochen_fuer','kocht_gerne','prinzip','unvertraeglichkeiten','stolpersteine','probiert','sonstiges'];
-
-  async function showAdmin() {
-    document.getElementById('form-view').style.display = 'none';
-    document.getElementById('thanks').style.display = 'none';
-    const panel = document.getElementById('admin-panel');
-    panel.style.display = 'block';
-    loadRequests();
-  }
-
-  async function loadRequests() {
-    const sub = document.getElementById('admin-sub');
-    const rb = document.getElementById('refresh-btn');
-    const list = document.getElementById('req-list');
-    sub.textContent = 'Lädt…'; if (rb) rb.disabled = true;
-    try {
-      const res = await fetch(window.SUPABASE_URL + '/rest/v1/' + TABLE + '?select=*&order=created_at.desc', { headers: window.hqfWriteHeaders() });
-      const rawRows = await res.json();
-      if (!res.ok || !Array.isArray(rawRows)) { sub.textContent = 'Fehler beim Laden – bitte neu einloggen.'; return; }
-      if (rawRows.length === 0) { sub.textContent = 'Noch keine Anfragen.'; list.innerHTML = ''; return; }
-      const rows = mergeRequests(rawRows);
-      sub.textContent = rows.length + ' Anfrage' + (rows.length === 1 ? '' : 'n');
-      list.innerHTML = rows.map(function (r) {
-        const p = r.payload || {};
-        const d = new Date(r.created_at).toLocaleString('de-DE', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' });
-        let kv = ORDER.filter(k => p[k] && p[k].length).map(function (k) {
-          const val = Array.isArray(p[k]) ? p[k].join(', ') : p[k];
-          return '<div class="kv"><b>' + esc(LABELS[k] || k) + ':</b> ' + esc(val) + '</div>';
-        }).join('');
-        return '<div class="req-item" id="req-' + r.id + '"><div class="rh"><span class="rname">' + esc(p.name || '—') + '</span><span class="rdate">' + esc(d) + '</span></div>' +
-               '<div class="rmail">' + esc(p.email || '') + '</div>' +
-               (p.empfehlung ? '<div style="margin-top:6px;display:inline-block;background:#1a2332;color:#8fa8b8;font-weight:600;font-size:12px;letter-spacing:.5px;padding:4px 10px;border-radius:6px;">🏷️ Empfohlen von: ' + esc(p.empfehlung) + '</div>' : '') +
-               (p.student === 'Ja' ? '<div style="margin-top:6px;margin-left:6px;display:inline-block;background:#1a2332;color:#8fa8b8;font-weight:600;font-size:12px;letter-spacing:.5px;padding:4px 10px;border-radius:6px;">🎓 Student/in · 49,99 €</div>' : '') +
-               (p.mappe === 'Ja' ? '<div style="margin-top:8px;font-size:13.5px;line-height:1.5;">📦 <b>Mappe an:</b> ' + esc([p.name, p.post_strasse, p.post_zusatz, [p.post_plz, p.post_ort].filter(Boolean).join(' ')].filter(Boolean).join(', ')) + '</div>' : '') +
-               (r.detailsFehlen ? '<div class="req-status">⏳ Details fehlen noch<button type="button" class="copy-btn" data-id="' + esc(p.anfrage_id) + '" onclick="copyDetailsLink(this)">Link kopieren</button></div>' : '') +
-               '<details><summary>Alle Antworten anzeigen</summary>' + kv + '</details>' +
-               '<button class="del-btn" onclick="deleteRequest(\'' + r.ids.join(',') + '\', \'' + r.id + '\', this)">Löschen</button></div>';
-      }).join('');
-    } catch (e) { sub.textContent = 'Fehler beim Laden.'; console.error(e); }
-    finally { if (rb) rb.disabled = false; }
-  }
-
-  // Kurzanfrage und Details derselben Anfrage zu einem Eintrag zusammenführen
-  function mergeRequests(rows) {
-    const byId = {}, merged = [];
-    rows.slice().reverse().forEach(function (r) {
-      const p = r.payload || {}, a = p.anfrage_id;
-      if (a && byId[a]) {
-        const m = byId[a];
-        m.payload = Object.assign({}, m.payload, p);
-        m.ids.push(r.id);
-        if (p.stufe === 'details') m.detailsFehlen = false;
-        return;
-      }
-      const m = Object.assign({}, r, { ids: [r.id], detailsFehlen: p.stufe === 'kurz' });
-      if (a) byId[a] = m;
-      merged.push(m);
-    });
-    return merged.reverse();
-  }
-
-  async function copyDetailsLink(btn) {
-    const link = location.origin + location.pathname + '?details=' + encodeURIComponent(btn.dataset.id);
-    try { await navigator.clipboard.writeText(link); btn.textContent = 'Kopiert'; }
-    catch (e) { prompt('Link für die Details:', link); }
-  }
-
-  async function deleteRequest(ids, id, btn) {
-    if (!confirm('Diese Anfrage wirklich löschen? Das kann nicht rückgängig gemacht werden.')) return;
-    btn.disabled = true; btn.textContent = 'Löscht…';
-    try {
-      const res = await fetch(window.SUPABASE_URL + '/rest/v1/' + TABLE + '?id=in.(' + ids + ')', {
-        method: 'DELETE', headers: window.hqfWriteHeaders({ Prefer: 'return=minimal' })
-      });
-      if (!res.ok) throw new Error(await res.text());
-      const el = document.getElementById('req-' + id);
-      if (el) el.remove();
-    } catch (e) {
-      console.error('[delete]', e); btn.disabled = false; btn.textContent = 'Löschen';
-      alert('Löschen fehlgeschlagen. Bitte erneut versuchen.');
-    }
-  }
-
-  if (isAdmin) showAdmin();
-</script>
-<script src="story.js"></script>
-<script src="reviews.js"></script>
-<script src="partners.js"></script>
+<div class="klebt">
+  <p><b class="zahl">64,99 €</b> einmalig</p>
+  <a class="btn btn-plan" href="/ernaehrungsplan.html#anfrage">Plan anfragen</a>
+</div>
+<script src="/data.js"></script>
+<script src="/config.js"></script>
+<script src="/db.js"></script>
+<script src="/recipe-pages.js"></script>
+<script src="/blog-pages.js"></script>
+<script src="/story.js"></script>
+<script src="/partners.js"></script>
+<script src="/site.js?v=4"></script>
+<script src="/nav.js"></script>
+<script src="/consent.js?v=2" defer></script>
 </body>
 </html>

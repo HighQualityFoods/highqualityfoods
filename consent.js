@@ -39,18 +39,15 @@
     var css = document.createElement('style');
     css.id = 'hqf-cc-style';
     css.textContent = [
-      "#hqf-cc{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:520px;margin:0 auto;background:rgba(26,35,50,.92);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);color:#fff;border:1px solid rgba(255,255,255,.08);border-radius:24px;box-shadow:0 24px 60px -12px rgba(26,35,50,.45);padding:24px;font-family:Inter,sans-serif;animation:hqf-cc-in .6s cubic-bezier(.22,1,.36,1) both;}",
-      '@keyframes hqf-cc-in{from{opacity:0;transform:translateY(24px);}}',
-      "#hqf-cc .t{font:700 20px/1.2 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em;margin-bottom:8px;}",
-      '#hqf-cc p{font-size:14px;line-height:1.6;color:rgba(255,255,255,.72);font-weight:400;margin:0 0 18px;}',
-      '#hqf-cc a{color:#b4c8d4;}',
-      '#hqf-cc .b{display:flex;gap:10px;flex-wrap:wrap;}',
-      '#hqf-cc button{flex:1;min-width:140px;padding:14px 18px;border-radius:999px;font-family:Inter,sans-serif;font-size:14px;font-weight:600;cursor:pointer;border:none;transition:transform .3s cubic-bezier(.22,1,.36,1),background .2s;}',
-      '#hqf-cc button:hover{transform:translateY(-2px);}',
-      '#hqf-cc .no{background:rgba(255,255,255,.1);color:#fff;}',
-      '#hqf-cc .no:hover{background:rgba(255,255,255,.16);}',
-      '#hqf-cc .yes{background:#8fa8b8;color:#1a2332;}',
-      '@media (prefers-reduced-motion:reduce){#hqf-cc{animation:none;}#hqf-cc button{transition:none;}}'
+      "#hqf-cc{position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:1180px;margin:0 auto;padding:16px 18px;border-radius:18px;background:#1a2332;color:#fff;font-family:Inter,sans-serif;}",
+      "#hqf-cc .t{font:700 17px/1.2 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em;margin-bottom:4px;}",
+      '#hqf-cc p{font-size:13.5px;line-height:1.45;color:#dbe3ea;margin:0 0 12px;}',
+      '#hqf-cc a{color:inherit;}',
+      '#hqf-cc .b{display:flex;gap:10px;}',
+      // Beide Antworten sehen gleich aus: keine wird bevorzugt
+      '#hqf-cc button{flex:1;padding:12px 18px;border:none;border-radius:999px;background:#fff;color:#1a2332;font:600 14px Inter,sans-serif;white-space:nowrap;cursor:pointer;}',
+      '#hqf-cc button:focus-visible{outline:3px solid #fff;outline-offset:3px;}',
+      '@media (min-width:860px){#hqf-cc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:28px;}#hqf-cc .t,#hqf-cc p{margin:0;}}'
     ].join('');
     document.head.appendChild(css);
   }
@@ -63,7 +60,7 @@
     el.setAttribute('role', 'dialog');
     el.setAttribute('aria-label', 'Cookie-Einstellungen');
     el.innerHTML =
-      '<div class="t">Kurz zu Cookies 🍪</div>' +
+      '<div class="t">Kurz zu Cookies</div>' +
       '<p>Mit deiner Zustimmung nutze ich Google Analytics, um zu verstehen, wie die Seite genutzt wird. Dabei werden Cookies gesetzt und Daten an Google übertragen. Ohne Zustimmung funktioniert alles genauso. Mehr in der <a href="/impressum.html#datenschutz">Datenschutzerklärung</a>.</p>' +
       '<div class="b"><button type="button" class="no">Nur notwendige</button><button type="button" class="yes">Akzeptieren</button></div>';
     document.body.appendChild(el);
@@ -80,7 +77,15 @@
   function init() {
     var c = getChoice();
     if (c === 'granted') loadGA();
-    else if (c !== 'denied') showBanner();
+    else if (c !== 'denied') {
+      // Erst nach dem ersten Scrollen (oder 20 s), damit er den Button im Kopf nicht verdeckt.
+      // Bis zur Antwort lädt ohnehin kein Tracking.
+      var schau = function () { if (window.scrollY > 200) zeig(); };
+      var zeig = function () { window.removeEventListener('scroll', schau); if (!getChoice()) showBanner(); };
+      window.addEventListener('scroll', schau, { passive: true });
+      setTimeout(zeig, 20000);
+      schau();
+    }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();

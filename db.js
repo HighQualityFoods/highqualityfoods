@@ -90,12 +90,29 @@ window.store = {
   };
   // Admin-Oberflächen liegen in <template data-admin>; sie werden nur für eingeloggte
   // Admins in die Seite eingesetzt und sind für Besucher weder sichtbar noch im Text.
+  // site.js ruft das einmal am Ende auf; die Skripte aus /verwaltung/ stehen selbst im Template.
+  var _mounted = false;
   window.hqfMountAdmin = function () {
     if (!window.hqfLoggedIn()) return false;
+    if (_mounted) return true;
+    _mounted = true;
+    ['https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css', '/verwaltung/admin.css'].forEach(function (h) {
+      var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = h; document.head.appendChild(l);
+    });
+    var bar = document.createElement('div');
+    bar.className = 'admin-leiste';
+    bar.innerHTML = '<b>Admin</b><span id="admin-knoepfe"></span><a href="/admin.html">Übersicht</a><button type="button">Abmelden</button>';
+    bar.lastChild.onclick = function () { window.hqfLogout(); location.reload(); };
+    document.body.prepend(bar);
     document.querySelectorAll('template[data-admin]').forEach(function (t) {
       t.replaceWith(t.content.cloneNode(true));
     });
     return true;
+  };
+  // Knopf in die Admin-Leiste setzen (für die Skripte in /verwaltung/)
+  window.hqfAdminKnopf = function (text, fn) {
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.onclick = fn;
+    document.getElementById('admin-knoepfe').appendChild(b);
   };
   // Header für Schreibzugriffe: nutzt Login-Token wenn vorhanden, sonst anon
   window.hqfWriteHeaders = function (extra) {
