@@ -2,151 +2,31 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Impressum & Datenschutz — HighQualityFoods</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Inter', sans-serif; background: #f5f2ec; color: #1a2332; min-height: 100vh; }
-
-    nav {
-      background: #f5f2ec;
-      padding: 18px 48px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 50;
-    }
-    nav::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 48px;
-      right: 48px;
-      height: 1.5px;
-      background: #8fa8b8;
-      border-radius: 999px;
-    }
-    .logo { font-family: 'Inter Tight', 'Inter', sans-serif; font-size: 20px; color: #1a2332; text-decoration: none; }
-    .logo span { color: #8fa8b8; }
-    .nav-links { display: flex; gap: 28px; align-items: center; position: absolute; left: 50%; transform: translateX(-50%); }
-    .nav-links a { color: rgba(26,35,50,.45); text-decoration: none; font-size: 14px; transition: color .15s; }
-    .nav-links a:hover { color: #1a2332; }
-
-    .hero {
-      padding: 72px 48px 56px;
-      position: relative;
-    }
-    .hero::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 48px;
-      right: 48px;
-      height: 1.5px;
-      background: #8fa8b8;
-      border-radius: 999px;
-    }
-    .eyebrow { color: #8fa8b8; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 14px; }
-    .hero h1 { font-family: 'Inter Tight', 'Inter', sans-serif; font-size: 48px; font-weight: 500; color: #1a2332; }
-
-    .content { max-width: 720px; margin: 0 auto; padding: 64px 48px 96px; }
-
-    .section { margin-bottom: 56px; }
-    .section h2 {
-      font-family: 'Inter Tight', 'Inter', sans-serif;
-      font-size: 26px;
-      font-weight: 500;
-      color: #1a2332;
-      margin-bottom: 20px;
-      padding-bottom: 12px;
-      border-bottom: 1.5px solid #d4ccc0;
-    }
-    .section h3 {
-      font-size: 14px;
-      font-weight: 500;
-      letter-spacing: .5px;
-      color: #1a2332;
-      margin: 24px 0 8px;
-    }
-    .section p {
-      font-size: 15px;
-      line-height: 1.85;
-      color: #4a5568;
-      font-weight: 300;
-      margin-bottom: 12px;
-    }
-    .section a { color: #8fa8b8; text-decoration: none; }
-    .section a:hover { text-decoration: underline; }
-
-    footer {
-      border-top: 1.5px solid #d4ccc0;
-      padding: 32px 48px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      color: rgba(26,35,50,.4);
-    }
-    footer a { color: rgba(26,35,50,.4); text-decoration: none; }
-    footer a:hover { color: #1a2332; }
-
-    @media (max-width: 600px) {
-      nav { padding: 16px 20px; }
-      nav::after { left: 20px; right: 20px; }
-      .nav-links { display: none; }
-      .hero { padding: 48px 20px 40px; }
-      .hero::after { left: 20px; right: 20px; }
-      .hero h1 { font-size: 32px; }
-      .content { padding: 40px 20px 64px; }
-      footer { padding: 24px 20px; flex-direction: column; gap: 8px; text-align: center; }
-    }
-      @media (max-width: 900px) { .nav-links { display: none !important; } .hamburger { display: block !important; } }
-  </style>
-  <script src="/consent.js" defer></script>
-  <script src="/social.js" defer></script>
-  <script src="/nav.js" defer></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Inter+Tight:wght@500;600;700;800&family=Anton&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/site.css">
-  <script>document.documentElement.classList.add('js');</script>
-  <style>
-    /* ── Neues Design: Rechtliches ── */
-    .content { max-width: 880px; padding: 8px 32px 40px; }
-    .section { background: #fff; border-radius: var(--radius); padding: 48px; margin-bottom: 20px; }
-    .section h2 { font: 700 clamp(28px, 3.4vw, 40px)/1.1 var(--head); letter-spacing: -.035em; margin-bottom: 20px; }
-    .section h3 { font: 600 18px/1.3 var(--head); letter-spacing: -.01em; color: var(--ink); text-transform: none; }
-    .section a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
-    @media (max-width: 640px) { .content { padding: 0 16px 24px; } .section { padding: 28px 22px; } }
-  </style>
+  <meta name="theme-color" content="#f5f2ec">
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://tanfmnfniphqqjnecbbm.supabase.co" crossorigin>
+  <link rel="stylesheet" href="/fonts/schriften.css">
+  <link rel="stylesheet" href="/site.css?v=4">
 </head>
 <body>
-
-<nav>
-  <a href="index.html" class="logo">HighQualityFoods</a>
-  <div class="nav-links">
-    <a href="index.html">Home</a>
-    <a href="rezepte.html">Rezepte</a>
-    <a href="blog.html">Blog</a>
-    <a href="about.html">About</a>
-    <a href="ernaehrungsplan.html">Ernährungsplan</a>
-  </div>
-  <div class="nav-end">
-    <div class="nav-right" id="nav-right"><span class="nav-tag"></span></div>
-    <a href="ernaehrungsplan.html" class="btn btn-accent nav-cta">Plan anfragen</a>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<nav class="nav" aria-label="Hauptmenü">
+  <div class="wrap nav-innen">
+    <a class="logo" href="/">High<span>Quality</span>Foods</a>
+    <div class="nav-links"><a href="/">Home</a><a href="/rezepte.html">Rezepte</a><a href="/blog.html">Blog</a><a href="/about.html">About</a><a href="/ernaehrungsplan.html">Ernährungsplan</a></div>
+    <a class="btn btn-plan" href="/ernaehrungsplan.html#anfrage">Plan anfragen</a>
   </div>
 </nav>
 
-<header class="page-head">
-  <div class="kicker">Rechtliches</div>
-  <h1>Impressum &amp; <em>Datenschutz</em>.</h1>
-</header>
-
-<div class="content">
+<main id="inhalt">
+<section class="seitenkopf"><div class="wrap"><h1>Impressum &amp; Datenschutz</h1></div></section>
+<div class="wrap rechtstext">
 
   <!-- IMPRESSUM -->
   <div class="section">
@@ -205,8 +85,8 @@
     <p>Mit deiner Einwilligung nutzt diese Website Google Analytics 4, einen Webanalysedienst der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Dabei werden Cookies gesetzt und Informationen über deine Nutzung der Website (z. B. aufgerufene Seiten, Gerät, ungefährer Standort) verarbeitet; IP-Adressen werden von Google Analytics 4 nicht gespeichert. Eine Übermittlung an Google LLC in den USA ist möglich; sie erfolgt auf Grundlage des EU-US Data Privacy Framework.</p>
     <p>Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Ohne Einwilligung wird Google Analytics nicht geladen. Du kannst deine Entscheidung jederzeit über <a href="#" onclick="hqfCookieSettings();return false;">Cookie-Einstellungen</a> ändern. Weitere Informationen: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>.</p>
 
-    <h3>9. Schriftarten und Icons</h3>
-    <p>Für Schriftarten und Icons bindet diese Website Dienste von Google Fonts (Google Ireland Limited) und jsDelivr (Prospect One, Polen) ein. Beim Laden wird deine IP-Adresse an diese Anbieter übertragen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer einheitlichen und ansprechenden Darstellung).</p>
+    <h3>9. Schriftarten</h3>
+    <p>Die Schriftarten dieser Website sind lokal eingebunden. Beim Laden wird keine Verbindung zu Servern von Google oder anderen Schriftanbietern hergestellt.</p>
 
     <h3>10. Lokale Speicherung im Browser</h3>
     <p>Diese Website nutzt den lokalen Speicher deines Browsers (localStorage/sessionStorage), um z. B. Favoriten, deine Cookie-Entscheidung und einen noch nicht abgeschickten Fragebogen-Entwurf zu speichern (der Entwurf wird nach dem Absenden automatisch gelöscht). Diese Daten bleiben in deinem Browser und werden nicht an mich übertragen. Das ist für die gewünschten Funktionen technisch erforderlich (§ 25 Abs. 2 TDDDG).</p>
@@ -216,42 +96,45 @@
     <p>Du hast zudem das Recht, dich bei einer Datenschutzaufsichtsbehörde zu beschweren, z. B. beim Hessischen Beauftragten für Datenschutz und Informationsfreiheit.</p>
     <p style="font-size:13px;">Stand: Dezember 2026</p>
   </div>
-
 </div>
+</main>
 
-<footer class="site-footer">
+<footer class="fuss">
   <div class="wrap">
-    <div class="foot-top">
-      <p class="foot-tag">Gesunde, alltagstaugliche Rezepte mit echten Zutaten — einfach erklärt und mit Liebe gemacht.</p>
-      <div class="foot-cols">
-        <div class="foot-col">
-          <h4>Entdecken</h4>
-          <a href="rezepte.html">Rezepte</a>
-          <a href="blog.html">Blog</a>
-          <a href="about.html">About</a>
-          <a href="ernaehrungsplan.html">Ernährungsplan</a>
-          <a href="newsletter.html">Newsletter</a>
-        </div>
-        <div class="foot-col">
-          <h4>Folgen</h4>
-          <a href="https://www.instagram.com/highqualityfoods.de/" target="_blank" rel="noopener">Instagram</a>
-          <a href="https://www.tiktok.com/@highqualityfoods" target="_blank" rel="noopener">TikTok</a>
-          <a href="mailto:kontakt@highqualityfoods.de">E-Mail</a>
-        </div>
-        <div class="foot-col">
-          <h4>Bezahlen</h4>
-          <span>Überweisung</span>
-          <span>Bitcoin (⚡ Lightning)<button type="button" class="ln-i" popovertarget="ln-info" aria-label="Was ist Bitcoin Lightning?">i</button></span>
-        </div>
+    <div class="spalten">
+      <p class="marke">HighQualityFoods</p>
+      <div>
+        <h2>Entdecken</h2>
+        <a href="/ernaehrungsplan.html">Ernährungsplan</a>
+        <a href="/ernaehrungsplan-taunusstein.html">Ernährungsplan Taunusstein</a>
+        <a href="/rezepte.html">Rezepte</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/about.html">About</a>
+        <a href="/newsletter.html">Newsletter</a>
+      </div>
+      <div>
+        <h2>Kontakt</h2>
+        <a href="mailto:kontakt@highqualityfoods.de">E-Mail</a>
+        <a href="https://www.instagram.com/highqualityfoods.de/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@highqualityfoods" target="_blank" rel="noopener">TikTok</a>
+      </div>
+      <div>
+        <h2>Bezahlen</h2>
+        <span class="zeile">Überweisung</span>
+        <span class="zeile">Bitcoin (Lightning)<button type="button" class="ln-i" popovertarget="ln-info" aria-label="Was ist Bitcoin Lightning?">i</button></span>
       </div>
     </div>
-    <div class="wordmark">High<span>Quality</span>Foods</div>
-    <div class="foot-bottom">
-      <span>© 2026 HighQualityFoods — Mit Liebe gemacht. &nbsp;·&nbsp; <a href="impressum.html">Impressum &amp; Datenschutz</a> &nbsp;·&nbsp; <a href="agb.html">AGB &amp; Widerruf</a> &nbsp;·&nbsp; <a href="#" onclick="hqfCookieSettings();return false;">Cookie-Einstellungen</a></span>
-      
+    <div class="recht">
+      <span>© 2026 HighQualityFoods</span>
+      <a href="/impressum.html">Impressum &amp; Datenschutz</a>
+      <a href="/agb.html">AGB &amp; Widerruf</a>
+      <a href="#" onclick="hqfCookieSettings();return false;">Cookie-Einstellungen</a>
     </div>
   </div>
 </footer>
 
+<script src="/site.js?v=4"></script>
+<script src="/nav.js"></script>
+<script src="/consent.js?v=2" defer></script>
 </body>
 </html>

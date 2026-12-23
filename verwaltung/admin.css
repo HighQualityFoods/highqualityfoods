@@ -1,0 +1,71 @@
+/* Aussehen der Admin-Oberflächen. Lädt nur nach dem Login (db.js, hqfMountAdmin). */
+.admin-leiste { position: relative; z-index: 95; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px clamp(16px, 4vw, 48px); background: #1a2332; color: #fff; font-size: 15px; }
+.admin-leiste b { margin-right: auto; }
+.admin-leiste a { color: #fff; padding: 8px 4px; }
+.admin-leiste button { min-height: 40px; padding: 8px 16px; border: 0; border-radius: 999px; background: #2c3950; color: #fff; font-weight: 600; cursor: pointer; }
+.admin-leiste button:hover { background: #3a4a66; }
+.admin-leiste #admin-knoepfe { display: contents; }
+.admin-leiste #admin-knoepfe button { background: #fff; color: #1a2332; }
+
+.karte-admin { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.karte-admin button { min-height: 38px; padding: 7px 14px; border: 0; border-radius: 999px; background: #1a2332; color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; }
+.karte-admin .weg { background: #fff; color: #a5300f; }
+.beitrag + .karte-admin { margin: 0 0 26px; }
+
+/* Fenster */
+.overlay { display: none; position: fixed; inset: 0; z-index: 300; padding: 16px; background: rgba(26, 35, 50, .6); align-items: center; justify-content: center; }
+.overlay.open { display: flex; }
+.modal, .editor-modal { display: flex; flex-direction: column; width: 100%; max-width: 760px; max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow: hidden; border-radius: 22px; background: #fff; }
+.modal-hdr, .editor-hdr { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 24px; border-bottom: 1px solid var(--linie); }
+.modal-hdr h2, .editor-hdr h2 { font-size: 24px; }
+.modal-close { width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--creme); font-size: 20px; cursor: pointer; }
+.modal-body, .editor-body { flex: 1; min-height: 0; overflow-y: auto; padding: 24px; }
+.editor-body { display: grid; gap: 20px; align-content: start; }
+.modal-ftr, .editor-footer { display: flex; justify-content: flex-end; gap: 10px; padding: 14px 24px; border-top: 1px solid var(--linie); }
+.modal-ftr button, .editor-footer button { min-height: 46px; padding: 10px 22px; border: 0; border-radius: 999px; font-weight: 700; cursor: pointer; background: var(--creme); color: var(--navy); }
+.modal-ftr .btn-save, .editor-footer .btn-primary { background: var(--navy); color: #fff; }
+
+/* Felder */
+.fg { margin-bottom: 18px; }
+.fg > label, .field-label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 15px; }
+.fg > input[type="text"], .fg > textarea, .fg > select, .field-input, .field-textarea { width: 100% !important; padding: 11px 14px !important; border: 2px solid transparent !important; border-radius: 12px !important; background: var(--creme); font: 400 16px/1.5 var(--text) !important; color: var(--navy); }
+.fg > :is(input, textarea, select):focus, .field-input:focus, .field-textarea:focus { outline: 0; border-color: var(--navy) !important; background: #fff; }
+.fg textarea, .field-textarea { min-height: 110px; resize: vertical; }
+#f-content, #about-editor-input { min-height: 280px; }
+.form-row, .field-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)) !important; gap: 14px; }
+
+/* Bilder */
+.img-drop, .cover-upload-area { padding: 18px; border: 2px dashed var(--blaugrau); border-radius: 16px; text-align: center; cursor: pointer; }
+.img-drop input, .cover-upload-area input { display: none; }
+.img-drop-ph i, .cover-placeholder i { display: block; font-size: 30px; }
+#img-prev, .cover-preview { display: none; max-height: 240px; margin-inline: auto; border-radius: 12px; }
+
+/* Blog-Werkzeugleiste */
+.editor-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; }
+.tb-btn { min-width: 40px; min-height: 40px; padding: 6px 12px; border: 0; border-radius: 10px; background: var(--nebel); cursor: pointer; font-size: 15px; }
+.tb-sep { width: 8px; }
+
+/* Anfragen und Bewertungen */
+.verwaltung { padding-block: 32px 96px; }
+.admin-panel { max-width: 860px; margin-inline: auto; padding: 0 clamp(16px, 4vw, 48px); }
+.admin-panel h3 { font: 800 34px/1.1 var(--titel); }
+.admin-panel .sub { margin: 6px 0 20px; color: var(--schiefer); }
+.req-item, .rev-item { margin-bottom: 14px; padding: 20px 22px; border-radius: 20px; background: #fff; overflow-wrap: anywhere; }
+.rev-item.pending { box-shadow: inset 5px 0 0 var(--navy); }
+.rh, .rev-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; }
+.rname, .rev-name { font: 700 20px/1.3 var(--titel); }
+.rdate, .rmail { color: var(--schiefer); font-size: 15px; }
+.req-item details { margin-top: 12px; }
+.req-item summary { cursor: pointer; font-weight: 600; padding-block: 6px; }
+.kv { padding-block: 7px; border-top: 1px solid var(--linie); font-size: 16px; }
+.req-status { margin-top: 10px; font-weight: 600; }
+.rev-text { margin: 8px 0 14px; white-space: pre-line; }
+.rev-actions { display: flex; gap: 8px; }
+.badge-pending, .badge-live { align-self: center; padding: 3px 12px; border-radius: 999px; background: var(--nebel); font-size: 14px; font-weight: 600; }
+.badge-pending { background: var(--navy); color: #fff; }
+.refresh-btn, .copy-btn, .del-btn, .rev-actions button { min-height: 40px; padding: 8px 16px; border: 0; border-radius: 999px; background: var(--creme); font-size: 15px; font-weight: 600; cursor: pointer; }
+.refresh-btn { background: #fff; }
+.copy-btn { margin-left: 12px; }
+.del-btn { margin-top: 12px; }
+.del-btn, .rev-actions .btn-del { color: #a5300f; }
+.rev-actions .btn-approve { background: var(--navy); color: #fff; }

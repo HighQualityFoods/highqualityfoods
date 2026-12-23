@@ -33,11 +33,6 @@ def iso_duration(timestr):
 def esc(s):
     return html.escape(str(s or ''), quote=True)
 
-def format_ingredients(text):
-    if not text: return ''
-    items = [l.strip() for l in text.split('\n') if l.strip()]
-    return ''.join(f'<li>{esc(l)}</li>' for l in items)
-
 def parse_steps(text):
     """Gibt Liste von (name, text) zurück."""
     if not text: return []
@@ -60,75 +55,110 @@ def parse_steps(text):
         steps = [('', ' '.join(loose))]
     return steps
 
-def steps_html(steps):
-    out = ''
-    for i, (name, txt) in enumerate(steps, 1):
-        txt_html = esc(txt).replace('\n', '<br>')
-        out += (f'<div class="step-item"><div class="step-heading">'
-                f'<span class="step-num">{i}</span>{esc(name)}</div>'
-                f'<div class="step-text">{txt_html}</div></div>')
-    return out
+# Kopf- und Fußzeile, Schriften und Werbung kommen aus den Hauptseiten: dort ändern, dann ./build.sh
+def lies(f):
+    return open(os.path.join(ROOT, f), encoding='utf-8').read()
 
-# Style-Block aus rezept.html wiederverwenden (bleibt so im Look identisch)
-rezept_src = open(os.path.join(ROOT, 'rezept.html'), encoding='utf-8').read()
-STYLE = re.search(r'<style>(.*?)</style>', rezept_src, re.S).group(1)
-# Style-Block aus blog.html fuer die Blog-Seiten
-blog_src = open(os.path.join(ROOT, 'blog.html'), encoding='utf-8').read()
-BLOG_STYLE = re.search(r'<style>(.*?)</style>', blog_src, re.S).group(1)
+def stueck(quelle, muster):
+    return re.search(muster, quelle, re.S).group(0)
 
-NAV = '''<nav>
-  <a href="/index.html" class="logo">HighQualityFoods</a>
-  <div class="nav-links">
-    <a href="/index.html">Home</a>
-    <a href="/rezepte.html">Rezepte</a>
-    <a href="/blog.html">Blog</a>
-    <a href="/about.html">About</a>
-    <a href="/ernaehrungsplan.html">Ernährungsplan</a>
-  </div>
-  <div class="nav-end">
-    <div class="nav-right" id="nav-right"><span class="nav-tag"></span></div>
-    <a href="/ernaehrungsplan.html" class="btn btn-accent nav-cta">Plan anfragen</a>
-  </div>
-</nav>'''
+INDEX, REZEPT, SITE_JS = lies('index.html'), lies('rezept.html'), lies('site.js')
+NAV = stueck(INDEX, r'<nav class="nav".*?</nav>').replace(' aria-current="page"', '')
+FOOTER = stueck(INDEX, r'<footer class="fuss">.*?</footer>')
+STYLES = stueck(INDEX, r'<link rel="preload" href="/fonts/inter-latin.woff2".*?/site\.css[^>]*>')
+EINLADUNG = stueck(REZEPT, r'<section class="einladung">.*?</section>')
+SCRIPTS = '\n'.join(stueck(REZEPT, r'<script src="/%s[^>]*></script>' % n) for n in (r'site\.js', r'nav\.js', r'consent\.js'))
+HERZ = re.search(r"const HERZ = '(.*?)'", SITE_JS).group(1)
 
-FOOTER = '''<footer class="site-footer">
-  <div class="wrap">
-    <div class="foot-top">
-      <p class="foot-tag">Gesunde, alltagstaugliche Rezepte mit echten Zutaten — einfach erklärt und mit Liebe gemacht.</p>
-      <div class="foot-cols">
-        <div class="foot-col">
-          <h4>Entdecken</h4>
-          <a href="/rezepte.html">Rezepte</a>
-          <a href="/blog.html">Blog</a>
-          <a href="/about.html">About</a>
-          <a href="/ernaehrungsplan.html">Ernährungsplan</a>
-          <a href="/ernaehrungsplan-taunusstein.html">Ernährungsplan Taunusstein</a>
-          <a href="/newsletter.html">Newsletter</a>
-        </div>
-        <div class="foot-col">
-          <h4>Folgen</h4>
-          <a href="https://www.instagram.com/highqualityfoods.de/" target="_blank" rel="noopener">Instagram</a>
-          <a href="https://www.tiktok.com/@highqualityfoods" target="_blank" rel="noopener">TikTok</a>
-          <a href="mailto:kontakt@highqualityfoods.de">E-Mail</a>
-        </div>
-        <div class="foot-col">
-          <h4>Bezahlen</h4>
-          <span>Überweisung</span>
-          <span>Bitcoin (⚡ Lightning)<button type="button" class="ln-i" popovertarget="ln-info" aria-label="Was ist Bitcoin Lightning?">i</button></span>
-        </div>
-      </div>
-    </div>
-    <div class="wordmark">High<span>Quality</span>Foods</div>
-    <div class="foot-bottom">
-      <span>© 2026 HighQualityFoods — Mit Liebe gemacht. &nbsp;·&nbsp; <a href="/impressum.html">Impressum &amp; Datenschutz</a> &nbsp;·&nbsp; <a href="/agb.html">AGB &amp; Widerruf</a> &nbsp;·&nbsp; <a href="#" onclick="hqfCookieSettings();return false;">Cookie-Einstellungen</a></span>
-    </div>
-  </div>
-</footer>'''
+def nav(aktiv):
+    kopf, links = NAV.split('class="nav-links"')
+    return kopf + 'class="nav-links"' + links.replace(f'<a href="{aktiv}">', f'<a href="{aktiv}" aria-current="page">', 1)
 
-FONTS = '''<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Inter+Tight:wght@500;600;700;800&family=Anton&display=swap" rel="stylesheet">'''
+# Tellerrand je Foto: [Breite, Höhe, Mitte x, Mitte y, Radius], gepflegt in site.js
+RAND = {n: [int(z) for z in w.split(',')] for n, w in
+        re.findall(r"'([\w-]+\.jpg)': \[([\d, ]+)\]", stueck(SITE_JS, r'const RAND = \{.*?\};'))}
 
-SITE_CSS = '''<link rel="stylesheet" href="/site.css">
-  <script>document.documentElement.classList.add('js');</script>'''
+EMOJI = re.compile('[\U0001F000-\U0001FAFF\u2190-\u21FF\u2300-\u23FF\u2600-\u27BF\u2B00-\u2BFF\u200d\ufe0f]')
+def ohne_emoji(t):
+    return re.sub(r'\s+', ' ', EMOJI.sub('', t or '')).strip()
+
+def teller(url, alt, attr):
+    g = RAND.get((url or '').split('/')[-1].split('?')[0])
+    stil = 'class="rund"'
+    if g:
+        p = 100 / (2 * g[4])
+        stil = f'style="--b:{g[0]*p:.2f}%;--x:{50 - g[2]*p:.2f}%;--y:{50 - g[3]*p:.2f}%"'
+    return f'<img {stil} src="{esc(url)}" {attr} alt="{esc(alt)}">'
+
+def zahl(t):
+    m = re.search(r'\d+(?:[.,]\d+)?', t or '')
+    return float(m.group(0).replace(',', '.')) if m else 0
+
+def gramm(x):
+    return f'{x:g}'.replace('.', ',') + ' g'
+
+LAZY = 'loading="lazy"'
+def rezept_karte(r, slug):
+    n, z = zahl((r.get('nutrition') or {}).get('protein')), int(zahl(r.get('time')))
+    info = ' · '.join(x for x in [f'{z} Min.' if z else '', f'{gramm(n)} Eiweiß' if n >= 20 else ''] if x)
+    return (f'<a class="gericht" href="/rezepte/{slug}.html"><span class="teller">{teller(r["img"], "", LAZY)}</span>'
+            f'<h3>{esc(ohne_emoji(r["title"]))}</h3><p>{info}</p></a>')
+
+# Gleicher Aufbau wie rezeptHTML() in site.js
+def rezept_html(r):
+    name, n = ohne_emoji(r.get('title')), r.get('nutrition') or {}
+    z, e = int(zahl(r.get('time'))), zahl(n.get('protein'))
+    werte = [(f'{z} Min.' if z else '', 'Zubereitung'), (re.sub(r'\s*Personen?', '', r.get('servings') or ''), 'Portionen'),
+             (str(int(zahl(n.get('kcal'))) or ''), 'kcal'), (gramm(e) if e else '', 'Eiweiß')]
+    werte = ''.join(f'<div><b class="zahl">{esc(a)}</b><span>{b}</span></div>' for a, b in werte if a)
+    rest = ', '.join(re.sub(r'(\d)\s*g$', r'\1 g', n[k]) + ' ' + t for k, t in
+                     (('carbs', 'Kohlenhydrate'), ('fat', 'Fett'), ('fiber', 'Ballaststoffe')) if n.get(k))
+    zutaten = ''
+    for l in (x.strip() for x in (r.get('ingredients') or '').split('\n')):
+        if l.endswith(':'): zutaten += f'<li class="teil">{esc(l[:-1])}</li>'
+        elif l: zutaten += f'<li><label><input type="checkbox"><span>{esc(l)}</span></label></li>'
+    schritte = ''.join('<li><div>' + (f'<h3>{esc(a)}</h3>' if a else '') + (f'<p>{esc(b)}</p>' if b else '') + '</div></li>'
+                       for a, b in parse_steps(r.get('steps')))
+    bild = teller(r['img'], name, 'fetchpriority="high"') if r.get('img') else ''
+    return f'''<div class="bild"><span class="teller">{bild}</span></div>
+      <div>
+        <p class="zu-allen"><a href="/rezepte.html">Alle Rezepte</a></p>
+        <h1>{esc(name)}</h1>
+        <p class="lead" style="margin-top:16px">{esc(ohne_emoji(r.get('desc')))}</p>
+        <div class="werte">{werte}</div>
+        {f'<p class="klein leise rest">Pro Portion außerdem {esc(rest)}.</p>' if rest else ''}
+        <div class="aktionen"><button type="button" data-merken aria-pressed="false">{HERZ}<span>Merken</span></button><button type="button" data-teilen>Teilen</button><button type="button" data-drucken>Als PDF speichern</button></div>
+        <h2>Zutaten</h2>
+        <ul class="zutaten">{zutaten}</ul>
+        <h2>Zubereitung</h2>
+        <ol class="schritte">{schritte}</ol>
+      </div>'''
+
+def kopf(title, meta_desc, canonical, img, schema):
+    return f'''<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f2ec">
+  <title>{esc(title)} | HighQualityFoods</title>
+  <meta name="description" content="{esc(meta_desc)}">
+  <link rel="canonical" href="{canonical}">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="{esc(title)} | HighQualityFoods">
+  <meta property="og:description" content="{esc(meta_desc)}">
+  <meta property="og:url" content="{canonical}">
+  {f'<meta property="og:image" content="{esc(img)}">' if img else ''}
+  {STYLES}
+  <script type="application/ld+json">
+{schema}
+  </script>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>'''
 
 def build_schema(r, slug, img):
     steps = parse_steps(r.get('steps'))
@@ -162,101 +192,44 @@ def build_schema(r, slug, img):
     if len(nutobj) > 1: schema["nutrition"] = nutobj
     return json.dumps(schema, ensure_ascii=False, indent=2)
 
-def meta_tag(r):
-    nut = r.get('nutrition') or {}
-    bits = []
-    if r.get('time'): bits.append(f'<span><i class="ti ti-clock"></i>{esc(r["time"])}</span>')
-    if r.get('servings'): bits.append(f'<span><i class="ti ti-users"></i>{esc(r["servings"])}</span>')
-    if nut.get('kcal'): bits.append(f'<span><i class="ti ti-flame"></i>{esc(nut["kcal"])}</span>')
-    if nut.get('protein'): bits.append(f'<span><i class="ti ti-meat"></i>{esc(nut["protein"])}</span>')
-    if nut.get('carbs'): bits.append(f'<span><i class="ti ti-bread"></i>{esc(nut["carbs"])}</span>')
-    if nut.get('fat'): bits.append(f'<span><i class="ti ti-droplet"></i>{esc(nut["fat"])}</span>')
-    if nut.get('fiber'): bits.append(f'<span><i class="ti ti-leaf"></i>{esc(nut["fiber"])}</span>')
-    return ''.join(bits)
-
-def page_html(r, slug, img):
+def page_html(r, slug, img, weitere):
     title = r.get('title','')
     desc_raw = r.get('desc') or f"{title} – ein gesundes, alltagstaugliches Rezept von HighQualityFoods."
     meta_desc = re.sub(r'\s+', ' ', desc_raw).strip()[:160]
     canonical = f"{DOMAIN}/rezepte/{slug}.html"
-    img_tag = (f'<img class="recipe-img" src="{esc(img)}" alt="{esc(title)}">' if img
-               else '<div class="recipe-img-ph">\U0001F37D</div>')
-    tags = r.get('tags') or []
-    tags_html = (f'<div class="recipe-tags">' + ''.join(f'<span class="pill">{esc(t)}</span>' for t in tags) + '</div>') if tags else ''
-    desc_block = (f'<div class="section-label">Beschreibung</div><p class="desc-text">{esc(r["desc"])}</p><hr class="divider">' if r.get('desc') else '')
-    ing_block = (f'<div><div class="section-label">Zutaten</div><ul class="ingredients-list">{format_ingredients(r.get("ingredients"))}</ul></div>' if r.get('ingredients') else '<div></div>')
     nut = r.get('nutrition') or {}
     share_json = json.dumps({'title': title, 'img': img or '', 'category': r.get('category') or '',
                              'time': r.get('time') or '', 'kcal': nut.get('kcal') or '',
                              'protein': nut.get('protein') or '', 'url': canonical},
                             ensure_ascii=False).replace('</', '<\\/')
-    steps_block = (f'<div><div class="section-label">Zubereitung</div><div>{steps_html(parse_steps(r.get("steps")))}</div></div>' if r.get('steps') else '<div></div>')
+    return f'''{kopf(title, meta_desc, canonical, img, build_schema(r, slug, img))}
+{nav('/rezepte.html')}
 
-    return f'''<!DOCTYPE html>
-<html lang="de">
-<head>
-  <meta charset="UTF-8">
-  <link rel="icon" type="image/x-icon" href="/favicon.ico">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{esc(title)} | HighQualityFoods</title>
-  <meta name="description" content="{esc(meta_desc)}">
-  <link rel="canonical" href="{canonical}">
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="{esc(title)} | HighQualityFoods">
-  <meta property="og:description" content="{esc(meta_desc)}">
-  <meta property="og:url" content="{canonical}">
-  {f'<meta property="og:image" content="{esc(img)}">' if img else ''}
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  {FONTS}
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
-  <script type="application/ld+json">
-{build_schema(r, slug, img)}
-  </script>
-  <style>{STYLE}</style>
-  {SITE_CSS}
-  <script src="/consent.js" defer></script>
-  <script src="/social.js" defer></script>
-  <script src="/nav.js" defer></script>
-  <script src="/share.js" defer></script>
-</head>
-<body>
-{NAV.replace('<a href="/rezepte.html">', '<a href="/rezepte.html" class="active">', 1)}
-
-<div id="page">
-  <div class="recipe-layout">
-    <div class="recipe-img-col">
-      <div class="recipe-img-wrap">{img_tag}</div>
-    </div>
-    <div class="recipe-info-col">
-      <a href="/rezepte.html" class="back-link"><i class="ti ti-arrow-left"></i> Alle Rezepte</a>
-      <div class="eyebrow">{esc(r.get('category',''))}</div>
-      <h1 class="recipe-title">{esc(title)}</h1>
-      <div style="display:inline-flex;align-items:center;gap:6px;font-weight:500;font-size:14px;color:#8fa8b8;margin:0 0 14px;"><i class="ti ti-heart" style="font-size:14px;"></i>Aus Mamas Küche</div>
-      <div class="recipe-meta">{meta_tag(r)}</div>
-      {tags_html}
-      {desc_block}
-      <div class="print-cols">
-        {ing_block}
-        {steps_block}
-      </div>
-      <hr class="divider">
-      <button class="share-btn" onclick="shareRecipe()"><i class="ti ti-share"></i> Rezept teilen</button>
-      <button class="pdf-btn" onclick="window.print()"><i class="ti ti-file-type-pdf"></i> Als PDF speichern</button>
-      <span class="share-toast" id="share-toast">Link kopiert!</span>
+<main id="inhalt">
+<article class="rezept">
+  <div class="wrap">
+    <div class="rezept-raster" id="rezept" data-id="{r.get('id')}">
+      {rezept_html(r)}
     </div>
   </div>
-</div>
+</article>
+{EINLADUNG}
+<section class="uebersicht">
+  <div class="wrap">
+    <h2>Noch mehr davon</h2>
+    <div class="gerichte">{''.join(rezept_karte(x, s) for x, s in weitere)}</div>
+  </div>
+</section>
+</main>
 
 {FOOTER}
 
-<script>
-  const SHARE_DATA = {share_json};
-  function shareRecipe() {{ HQFShare.open(SHARE_DATA); }}
-</script>
+<script type="application/json" id="teilen">{share_json}</script>
+<script src="/share.js"></script>
+{SCRIPTS}
 </body>
-</html>'''
+</html>
+'''
 
 # ───────── Blog ─────────
 MONTHS = ['Januar','Februar','März','April','Mai','Juni','Juli','August',
@@ -324,101 +297,41 @@ def blog_page_html(p, slug, img):
     clines = content.split('\n')
     if clines and clines[0].strip() == title.strip():
         content = '\n'.join(clines[1:]).lstrip('\n')
-    cover = (f'<div class="detail-cover"><img src="{esc(img)}" alt="{esc(title)}"></div>' if img else '')
-    eyebrow = (f'<div class="detail-eyebrow">{esc(p["tag"])}</div>' if p.get('tag') else '')
     filters = p.get('recipeFilters') or ([p['recipeFilter']] if p.get('recipeFilter') else [])
-    cta = ''
-    if filters:
-        chips = ''.join(
-            f'<a href="/rezepte.html?filter={urllib.parse.quote(f)}" class="filter-chip"><i class="ti ti-chef-hat"></i>{esc(f)}</a>'
-            for f in filters)
-        cta = f'<div class="filter-cta"><div class="filter-cta-label">Passende Rezepte</div><div class="filter-cta-chips">{chips}</div></div>'
-    wa_svg = ('<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'
-              '<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 '
-              '1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 '
-              '0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 '
-              '4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 '
-              '7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 '
-              '01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 '
-              '012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 '
-              '.16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 '
-              '005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>')
-    return f'''<!DOCTYPE html>
-<html lang="de">
-<head>
-  <meta charset="UTF-8">
-  <link rel="icon" type="image/x-icon" href="/favicon.ico">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{esc(title)} | HighQualityFoods</title>
-  <meta name="description" content="{esc(meta_desc)}">
-  <link rel="canonical" href="{canonical}">
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="{esc(title)} | HighQualityFoods">
-  <meta property="og:description" content="{esc(meta_desc)}">
-  <meta property="og:url" content="{canonical}">
-  {f'<meta property="og:image" content="{esc(img)}">' if img else ''}
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  {FONTS}
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
-  <script type="application/ld+json">
-{blog_schema(p, slug, img)}
-  </script>
-  <style>{BLOG_STYLE}</style>
-  {SITE_CSS}
-  <script src="/consent.js" defer></script>
-  <script src="/social.js" defer></script>
-  <script src="/nav.js" defer></script>
-</head>
-<body>
-{NAV.replace('<a href="/blog.html">', '<a href="/blog.html" class="active">', 1)}
+    chips = ''.join(f'<a href="/rezepte.html?filter={urllib.parse.quote(f)}">{esc(f)}</a>' for f in filters)
+    minuten = max(1, round(len((p.get('content') or '').split()) / 200))
+    info = ' · '.join(x for x in [german_date(p.get('date', '')), f'{minuten} Min. Lesezeit'] if x)
+    # Gleicher Aufbau wie artikelHTML() in site.js
+    return f'''{kopf(title, meta_desc, canonical, img, blog_schema(p, slug, img))}
+{nav('/blog.html')}
 
-<div id="page-root">
-  <div class="post-detail">
-    <a href="/blog.html" class="back-link"><i class="ti ti-arrow-left"></i> Alle Beiträge</a>
-    {cover}
-    {eyebrow}
-    <h1 class="detail-title">{esc(title)}</h1>
-    <div class="detail-meta"><span class="detail-date">{esc(german_date(p.get('date','')))}</span></div>
-    <div class="detail-body">{render_markdown(content)}</div>
-    {cta}
-    <div class="share-bar">
-      <span class="share-label">Teilen</span>
-      <button class="share-btn" onclick="shareWhatsApp()" title="WhatsApp">{wa_svg} WhatsApp</button>
-      <button class="share-btn" onclick="copyPostLink(this)" title="Link kopieren"><i class="ti ti-link" aria-hidden="true"></i> Link kopieren</button>
-      <button class="share-btn share-native" onclick="nativeShare()" title="Mehr"><i class="ti ti-dots" aria-hidden="true"></i></button>
-    </div>
+<main id="inhalt">
+<article class="artikel">
+  <div class="wrap artikel-kopf">
+    <p class="zu-allen"><a href="/blog.html">Alle Beiträge</a></p>
+    <h1>{esc(re.sub(r'[.]{3}$', '', title))}</h1>
+    <p class="leise">{esc(info)}</p>
+    {f'<img src="{esc(img)}" alt="" fetchpriority="high">' if img else ''}
   </div>
-</div>
+  <div class="wrap prosa">{render_markdown(content)}</div>
+  <div class="wrap artikel-fuss">
+    {f'<h2>Passende Rezepte</h2><div class="wahl">{chips}</div>' if chips else ''}
+    <div class="aktionen"><button type="button" data-link-teilen>Beitrag teilen</button><button type="button" data-link-kopieren>Link kopieren</button></div>
+  </div>
+</article>
+{EINLADUNG.replace('30 Gerichte wie dieses, passend', '30 Gerichte, passend')}
+</main>
 
 {FOOTER}
-
-<script>
-  var SHARE_TITLE = {json.dumps(title + ' — HighQualityFoods')};
-  var SHARE_TEXT = {json.dumps((p.get('excerpt') or title))};
-  function shareWhatsApp() {{
-    var url = encodeURIComponent(window.location.href);
-    window.open('https://wa.me/?text=' + encodeURIComponent(SHARE_TITLE + '\\n') + url, '_blank');
-  }}
-  function copyPostLink(btn) {{
-    navigator.clipboard.writeText(window.location.href).then(function(){{
-      var o = btn.innerHTML; btn.innerHTML = '<i class="ti ti-check"></i> Kopiert!';
-      setTimeout(function(){{ btn.innerHTML = o; }}, 2000);
-    }});
-  }}
-  function nativeShare() {{
-    if (navigator.share) navigator.share({{ title: SHARE_TITLE, text: SHARE_TEXT, url: window.location.href }});
-    else copyPostLink(document.querySelector('.share-native'));
-  }}
-</script>
+{SCRIPTS}
 </body>
-</html>'''
+</html>
+'''
 
 def main():
     recipes = fetch('hqf_recipes') or []
     os.makedirs(OUT_DIR, exist_ok=True)
-    slugs, seen = [], {}
+    slugs, seen, fertig = [], {}, []
     for r in recipes:
         title = r.get('title','').strip()
         if not title: continue
@@ -426,10 +339,13 @@ def main():
         if slug in seen:
             slug = f"{slug}-{r.get('id')}"
         seen[slug] = True
-        img = r.get('img') or ''
-        with open(os.path.join(OUT_DIR, f'{slug}.html'), 'w', encoding='utf-8') as f:
-            f.write(page_html(r, slug, img))
         slugs.append(slug)
+        fertig.append((r, slug))
+    for i, (r, slug) in enumerate(fertig):
+        # Vier weitere aus derselben Kategorie, beginnend nach diesem Rezept
+        weitere = [x for x in fertig[i+1:] + fertig[:i] if x[0].get('img') and x[0].get('category') == r.get('category')][:4]
+        with open(os.path.join(OUT_DIR, f'{slug}.html'), 'w', encoding='utf-8') as f:
+            f.write(page_html(r, slug, r.get('img') or '', weitere))
     # recipe-pages.js (fuer Kartenverlinkung)
     with open(os.path.join(ROOT, 'recipe-pages.js'), 'w', encoding='utf-8') as f:
         f.write('// Auto-generiert von build_recipes.py\nwindow.HQF_PAGES = ' +
